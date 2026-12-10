@@ -50,9 +50,11 @@ def resolve_lab_filter(lab: str | None) -> str | None:
 
 
 def sanitize_fulltext_query(text: str) -> str:
-    """Strip Lucene special characters so full-text queries never fail on punctuation."""
+    """Build a safe Lucene query for exact/acronym matching (only for short 1-3 word queries)."""
     tokens = re.findall(r"[0-9A-Za-zÀ-ÖØ-öø-ÿ_-]+", text)
-    return " ".join(tokens[:24])
+    if not tokens or len(tokens) > 3:
+        return ""
+    return " AND ".join(tokens)
 
 
 class RintisRecommender:
@@ -279,6 +281,9 @@ class RintisRecommender:
             })
 
         ranked: list[dict[str, Any]] = []
+        raw_fastrp_list: list[float] = []
+        raw_semantic_list: list[float] = []
+
         for lec in lecturers:
             fastrp_score = 0.0
             if virtual_fastrp is not None and lec.get("fastrp"):
@@ -318,13 +323,15 @@ class RintisRecommender:
                 else 0.0
             )
 
-            final_score = (
-                0.40 * fastrp_score
-                + 0.30 * topic_alignment
-                + 0.15 * seed_hit_score
-                + 0.10 * offered_score
-                + 0.05 * lab_sim
+            semantic_score = (
+                0.45 * topic_alignment
+                + 0.30 * seed_hit_score
+                + 0.15 * offered_score
+                + 0.10 * lab_sim
             )
+
+            raw_fastrp_list.append(fastrp_score)
+            raw_semantic_list.append(semantic_score)
 
             ranked.append({
                 "name": lec["name"],
@@ -335,9 +342,10 @@ class RintisRecommender:
                 "profile_url": lec["profile_url"],
                 "has_explicit_topics": lec["has_explicit_topics"],
                 "research_topics": lec["research_topics"],
-                "score": round(final_score, 4),
+                "score": 0.0,
                 "score_breakdown": {
                     "fastrp_similarity": round(fastrp_score, 4),
+                    "semantic_composite": round(semantic_score, 4),
                     "topic_alignment": round(topic_alignment, 4),
                     "seed_thesis_hits": len(evidence_theses),
                     "exact_topic_hits": len(matching_topics),
@@ -347,6 +355,19 @@ class RintisRecommender:
                 "evidence_theses": evidence_theses[:4],
                 "matching_offered_titles": matching_offered[:3],
             })
+
+        # Z-score normalize semantic and FastRP signals across candidates before 80/20 blending
+        if ranked:
+            sem_arr = np.asarray(raw_semantic_list, dtype=np.float64)
+            frp_arr = np.asarray(raw_fastrp_list, dtype=np.float64)
+            sem_std = float(sem_arr.std())
+            frp_std = float(frp_arr.std())
+            z_sem = (sem_arr - float(sem_arr.mean())) / sem_std if sem_std > 1e-8 else np.zeros_like(sem_arr)
+            z_frp = (frp_arr - float(frp_arr.mean())) / frp_std if frp_std > 1e-8 else np.zeros_like(frp_arr)
+            blended_z = 0.80 * z_sem + 0.20 * z_frp
+            for idx, item in enumerate(ranked):
+                z_val = float(blended_z[idx])
+                item["score"] = round(1.0 / (1.0 + math.exp(-z_val)), 4)
 
         ranked.sort(key=lambda x: x["score"], reverse=True)
         return {
