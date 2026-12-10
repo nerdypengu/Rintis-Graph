@@ -1,0 +1,1743 @@
+{
+  "source_pdf": "Penawaran Judul Penelitian Dosen Untuk TA - Tesis - Disertasi (1).pdf",
+  "stats": {
+    "total_offered_titles": 187,
+    "lecturers_with_offers": 22,
+    "unmatched_lecturers": [],
+    "unique_topics": 60
+  },
+  "by_lecturer": [
+    {
+      "name": "Retno Aulia Vinarti",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "Health Informatics / Sistem Kognitif",
+        "Recommender Systems"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Health Informatics / Sistem Kognitif",
+          "title": "Explainable AI terkait CRRT in Children (kidney diseases)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Health Informatics / Sistem Kognitif",
+          "title": "Explainable AI terkait Peritonitis kidney treatment in Children (kidney diseases)",
+          "note": "sudah ada sistemnya (https://predictcrrtforkids.streamlit.app/), sudah ada datanya, dan sudah ada pakarnya",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Health Informatics / Sistem Kognitif",
+          "title": "Auto-adjustment in TemanNgobrol ‘happiness posts’ based on positivity impacts",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Health Informatics / Sistem Kognitif",
+          "title": "Chatbot for TemanNgobrol related with teenager public mental health (LLM-based)",
+          "note": "sudah ada sistemnya (temanngobrol.org), sudah ada datanya, dan sudah ada pakarnya",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Health Informatics / Sistem Kognitif",
+          "title": "Hoax slayer in medical-related information based on local wisdom",
+          "note": "sudah ada pakarnya",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Recommender Systems",
+          "title": "Hotel recommendation systems based on local wisdom",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Faizal Mahananto",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "Stuwioring",
+        "Digital Clinics",
+        "Business Intelligence (Virtual Power Plant for Renewable energy)"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Stuwioring",
+          "title": "Prediction of medical student academic performance using machine learning",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Stuwioring",
+          "title": "Medical student academic performance evaluation using cluster analysis methods",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Clinics",
+          "title": "Development of mobile based apps for monitoring outpatient heart disease patients – Patient management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Clinics",
+          "title": "Development of mobile based apps for monitoring outpatient heart disease patients – clinical data management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Clinics",
+          "title": "Development of mobile based apps for monitoring outpatient heart disease patients – clinical data analysis",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Business Intelligence (Virtual Power Plant for Renewable energy)",
+          "title": "Develop efficient solution for apps and dashboard for monitoring VPP",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Ahmad Muklason",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "Prescriptive AI for Integrated Healthcare System",
+        "Predictive AI for Ubiquitous Intelligent Healthcare Information Systems",
+        "Cross-domain Timetabling, Scheduling, and Planning Problems"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Prescriptive AI for Integrated Healthcare System",
+          "title": "Integrated Healthcare Timetabling Problems",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Prescriptive AI for Integrated Healthcare System",
+          "title": "Patient Admission Scheduling Problems",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Prescriptive AI for Integrated Healthcare System",
+          "title": "Nurse Rostering Problems",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Prescriptive AI for Integrated Healthcare System",
+          "title": "Surgical Case Planning",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Predictive AI for Ubiquitous Intelligent Healthcare Information Systems",
+          "title": "Mood Tracker: Track daily moods and provide patterns and suggestions to improve me ntal well-being.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive AI for Ubiquitous Intelligent Healthcare Information Systems",
+          "title": "Meal Planner: Users set dietary preferences (e.g., vegetarian, gluten-free). Suggests weekly meal plans with recipes and shopping lists.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Cross-domain Timetabling, Scheduling, and Planning Problems",
+          "title": "School and University Timetabling Problems",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Cross-domain Timetabling, Scheduling, and Planning Problems",
+          "title": "Train Timetabling Problems",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Cross-domain Timetabling, Scheduling, and Planning Problems",
+          "title": "Flight Crew Scheduling Problems",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Cross-domain Timetabling, Scheduling, and Planning Problems",
+          "title": "Green Tourist Trip Planning Problems",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Amalia Utamima",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "Urban Computing",
+        "Agriculture",
+        "Recommender System"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Urban Computing",
+          "title": "Optimasi rute pekerja/kendaraan dengan Evolutionary algorithm (dataset tersedia)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Urban Computing",
+          "title": "Optimasi facility layout/tata letak fasilitas dengan hybrid algorithm (dataset tersedia)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Agriculture",
+          "title": "Bushfire prediction (Prediksi kebakaran semak/hutan)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Agriculture",
+          "title": "Drone route planning to prevent bushfire",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Agriculture",
+          "title": "Drone Route Planning in Agriculture",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Recommender System",
+          "title": "(bisa berkelompok)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Recommender System",
+          "title": "Pengembangan Website Rekomendasi kuliner sehat & halal di Surabaya/(kota di Indonesia)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Recommender System",
+          "title": "Pengembangan Website Rekomendasi destinasi wisata",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Recommender System",
+          "title": "Sistem Informasi/Rekomendasi perawatan tanaman hias",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Arif Djunaidy",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "1. Predictive modeling & analytics 2. Big data analytics"
+      ],
+      "offered_titles": [
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Deteksi fraud dalam transaksi kartu kredit menggunakan teknik ensamble learning",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Prediksi customer churn untuk perusahaan telekomunikasi menggunakan Gradient Boosting Machine",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Analisis persepsi merek pada data Twitter menggunakan jaringan Sarf Bidirectional LSTM",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Sistem rekomendasi produk yang dipersonalisasi untuk e-commerce menggunakan Matrix Factorization",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Prediksi lalu lintas Website berbasis Deep Learning menggunakan jaringan saraf LSTM",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Inovasi untuk predictive modeling/analytics, clustering, analisis asosiasi, dan outlier analyis untuk berbagai domain data (tabular, teks, citra, dan suara)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "1. Predictive modeling & analytics 2. Big data analytics",
+          "title": "Inovasi utk anlisis big data utk daya teks (dokumen, micro bloggingh seperti twitter dll) dan implementasinya dalam linkumgan high performance computing DGX- A100 (shared resource di linkgungan FTEIC)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Wiwik Anggraeni",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "offered_topics": [
+        "Predictive Analytics (Health domain)",
+        "Predictive Analytics (Tourism domain)",
+        "Predictive Analytics (Agriculture, Electric domain)",
+        "a (Health, Agriculture, Tourism, Electric domain)"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Predictive Analytics (Health domain)",
+          "title": "Prediction of Disease Distribution (in New Framework)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Health domain)",
+          "title": "Prediction of Patient Distribution Keywords: Link prediction, social network, infectious disease",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Health domain)",
+          "title": "Prediction of Reg6==in Risk/Status",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Health domain)",
+          "title": "Tourist Arrival Prediction Based on Seasonal Data and social media Trends",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Tourism domain)",
+          "title": "Tourist Consumption Behavior Prediction Model in Tourist Destinations",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Agriculture, Electric domain)",
+          "title": "Prediction of the Impact of Climate Change on Agricultural Productivity",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Predictive Analytics (Agriculture, Electric domain)",
+          "title": "Market Availability and Price Prediction of Agricultural Commodities",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System based on Distribution Condition",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System based on Region Risk/Status",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System in Tourism Marketing Planning",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System for Recommendation and Management of Tourism Destination Capacity",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System for Traveler Experience Management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Integration of DSS with Augmented Reality (AR) Technology in Tourism",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System for Agriculture (Commodity Price, etc.)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System for Intelligent Irrigation Management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "DSS for Plant Disease Prediction and Management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "a (Health, Agriculture, Tourism, Electric domain)",
+          "title": "Decision Support System for Agricultural Risk Management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        }
+      ]
+    },
+    {
+      "name": "Erma Suryani",
+      "lab_affiliation": "Sistem Enterprise",
+      "offered_topics": [
+        "DSS in Agriculture; Renewable Energy",
+        "Urban Planning",
+        "Marketing and Distribution"
+      ],
+      "offered_titles": [
+        {
+          "topic": "DSS in Agriculture; Renewable Energy",
+          "title": "Strategic DSS in Agriculture",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "DSS in Agriculture; Renewable Energy",
+          "title": "Geothermal Energy Development",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "DSS in Agriculture; Renewable Energy",
+          "title": "Solar Cell, Wind Energy, and Hydroelectric Development",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Urban Planning",
+          "title": "Transport and Urban Planning",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Urban Planning",
+          "title": "Smart Government",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Marketing and Distribution",
+          "title": "Marketing Decision Support",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Marketing and Distribution",
+          "title": "Distribution Decision Support",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Marketing and Distribution",
+          "title": "Demand – Capacity Planning",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Mahendrawathi",
+      "lab_affiliation": "Sistem Enterprise",
+      "offered_topics": [
+        "Economic Value of BPM",
+        "Business Process Management – Digital Transformation for Warung Ecosystems",
+        "Business Process Management – Digital Transformation of Digital Village"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Economic Value of BPM",
+          "title": "Economic Impact of IT-based Business Process Management Improvement Projects",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Business Process Management – Digital Transformation for Warung Ecosystems",
+          "title": "Indigenous factors for Warung Digital Transformation",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Business Process Management – Digital Transformation of Digital Village",
+          "title": "Business Process Architecture of Digital Village",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        }
+      ]
+    },
+    {
+      "name": "Arif Wibisono",
+      "lab_affiliation": "Sistem Enterprise",
+      "offered_topics": [
+        "BPM / Data Governance"
+      ],
+      "offered_titles": [
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Riset Kualitatif",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Understanding the coordination mechanisms in managing data beyond the IS",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Understanding the roles of data brokers in managing data beyond IS",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Understanding the key performance indicators of the process in managing data beyond the IS",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Understanding the “pragmatic” Enterprise Architecture (technology) held by operational people to manage data beyond the IS",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Patterns in substituting inadequate resources (e.g. data, technology, people, etc) in IS inadequacy",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Patterns in substituting unavailable resources (e.g. data, technology, people, etc ) in IS inadequacy Patterns in designing and implementing new resources in workarounds",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "BPM / Data Governance",
+          "title": "Understanding how users cope with duplicate data",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Rizal Risnanda Hutama",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "offered_topics": [
+        "Optimasi Penjadwalan",
+        "Topik 1",
+        "Topik 2"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Optimasi Penjadwalan",
+          "title": "Vehicle Routing Problem",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Optimasi Penjadwalan",
+          "title": "Nurse Rostering Problem",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Optimasi Penjadwalan",
+          "title": "Exam Timerabling",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Optimasi Penjadwalan",
+          "title": "Dll",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Topik 1",
+          "title": "Judul 1",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Topik 1",
+          "title": "Judul 2",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Topik 1",
+          "title": "Judul 3",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Topik 2",
+          "title": "1.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Topik 2",
+          "title": "2.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Topik 2",
+          "title": "3.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Nisfu Asrul Sani",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "Teknologi Bergerak",
+        "Manajemen Risiko",
+        "VR / AR"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Teknologi Bergerak",
+          "title": "Pembuatan aplikasi bergerak tanpa pengkodean untuk orang awam",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Teknologi Bergerak",
+          "title": "Pembuatan sistem informasi berbasis teknologi bergerak",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Teknologi Bergerak",
+          "title": "Keamanan Teknologi Bergerak",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Manajemen Risiko",
+          "title": "Manajemen Risiko Organisasi",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Manajemen Risiko",
+          "title": "Manajemen Risiko Teknologi Informasi",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Manajemen Risiko",
+          "title": "Pengembangan Sistem Manajemen Risiko",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Manajemen Risiko",
+          "title": "Agile Risk Management",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "VR / AR",
+          "title": "AR untuk pendidikan dan pelatihan",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "VR / AR",
+          "title": "VR untuk pendidikan dan pelatihan",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Febriliyan Samopa",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "Energy Management System",
+        "Green Computing",
+        "Internet of Things",
+        "Virtual / Augmented Reality",
+        "Network & Security",
+        "Image & Pattern Processing",
+        "IoT & Embedded System"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Energy Management System",
+          "title": "Pengembangan perangkat untuk memantau penggunaan energi serta mengirimkan datanya secara real-time atau semi real-time.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Energy Management System",
+          "title": "Pengembangan perangkat-yang dapat mengendalikan penggunaan energi secara real-time.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Energy Management System",
+          "title": "Sistem monitoring energi listrik skala rumah tangga (compact, low cost).",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Energy Management System",
+          "title": "Pengembangan sistem Smart PJU",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Green Computing",
+          "title": "Sistem monitoring energi listrik untuk skala industri termasuk sistem distribusi listrik.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Green Computing",
+          "title": "Pengembangan sistem green computing platform.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Real Time Surveillance System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Intrusion Detection System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Incident Management System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Battle Plan Management System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Troops Management System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Armament Management System.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Transportation Management System",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Logistic Management System",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan Wearable Device untuk monitoring kesehatan.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan sistem smart farming.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Internet of Things",
+          "title": "Pengembangan sistem portable fish finder.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem penterjemah bahasa isyarat.",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem pelatihan penggunaan alat berat.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem pelatihan dan ujian mengemudi mobil.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem pelatihan penggunaan senjata ringan dan berat.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem pelatihan operator alat kesehatan.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Virtual / Augmented Reality",
+          "title": "Pengembangan sistem pelatihan tindakan untuk dokter.",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pengembangan sistem otentikasi (SSO) berbasis multi–phase.",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pengembangan sistem pertukaran data rekam medis (medical record) dan diagnosa dokter antar rumah sakit.",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Sistem pengamanan untuk penyimpanan data rekam medis pasien.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pengembangan sistem pengamanan untuk peralatan Internet of Things",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pemanfaatan Digital Signature dan Digital Envelope dalam transaksi.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pengembangan sistem pengamanan untuk mobile application.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "Pengembangan sistem komunikasi low- cost low-power untuk smart farming",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Network & Security",
+          "title": "31.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Image & Pattern Processing",
+          "title": "Speech To Text untuk Bahasa Indonesia",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "IoT & Embedded System",
+          "title": "Scanner 3D 3, Wearable Device untuk monitoring Kesehatan",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Energy Management System",
+          "title": "Sistem monitoring energi listrik skala rumah tangga",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Image & Pattern Processing",
+          "title": "Sistem pengenalan suara dokter untuk rekam medis",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Bambang Setiawan",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "Information Security Awareness",
+        "Information Security Culture"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Information Security Awareness",
+          "title": "Pengukuran kepedulian keamanan informasi individu. studi kasus: a) Perguruan Tinggi: mahasiswa/ dosen/ tendik b) Sekolah Menengah: siswa/ guru/ orangtua siswa, c) Masyarakat: ibu-ibu PKK d) Perusahaan: pegawai pabrik. e) Pemerintahan: pegawai pemda. f) Rumah Sakit/ Klinik/ Puskesmas: dokter/ perawat g) Pekerja TI: admin website, programmer. Catatan: menggunakan Composite Indicator/MCDA (Multiple Criteria Decision Analysis) dan HAIS-Q (Human Aspect Information Security-Questionnaire)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Information Security Culture",
+          "title": "Pengukuran Budaya Keamanan Informasi pada Organisasi studi kasus: a) Lembaga Pendidikan b) Pemerintahan Daerah c) Layanan Kesehatan (RS/ Klinik/ Puskesmas) d) Software House. catatan: menggunakan Composite Indicator/MCDA (Multiple Criteria Decision Analysis)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Izzat Aulia Akbar",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "Sistem Monitoring Kesehatan",
+        "Analisa Psikologis Manusia dengan Gelombang Biologis",
+        "Rancang Bangun Aplikasi berbasis Desktop / Web / Mobile",
+        "Health Information System"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Sistem Monitoring Kesehatan",
+          "title": "Pendeteksian Kondisi Jantung Secara Realtime Dengan Perangkat Wearable Berbiaya Rendah",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Analisa Psikologis Manusia dengan Gelombang Biologis",
+          "title": "Analisis psikologis manusia menggunakan gelombang biologis (jantung / otak / otot / pergerakan mata / dll)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Rancang Bangun Aplikasi berbasis Desktop / Web / Mobile",
+          "title": "Aplikasi Catatan Kerja Dokter (umum / spesialis) jika ada usulan judul lain, bisa dikonsultasikan.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Health Information System",
+          "title": "- Health Information System - Sistem deteksi dan prediksi kesehatan manusia - Health application development and analysis - Human biosignal analysis - Safety app development and analysis - Information security apps and analysis",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Bekti Cahyo Hidayanto",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "Cyber Security",
+        "Digital Forensics"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Cyber Security",
+          "title": "Analisis malware dan visualisasinya",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Cyber Security",
+          "title": "IDS: perancangan sensor, implementasi dan dashboard",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Cyber Security",
+          "title": "Analisis keamanan media sosial",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Cyber Security",
+          "title": "Rancang bangun perimeter keamanan",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Cyber Security",
+          "title": "Cloud security",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Forensics",
+          "title": "Implementasi metode dan performance untuk bermacam jenis digital forensics",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Forensics",
+          "title": "Mobile forensics: implementasi algoritma dan framework pada berbagai device",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Forensics",
+          "title": "Social Media Forensics: implementasi dan analisis",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Digital Forensics",
+          "title": "Cloud Forensics",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        }
+      ]
+    },
+    {
+      "name": "Yogantara S Darmawan",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "offered_topics": [
+        "IT Risk and Compliance",
+        "Enterprise Architecture dan BPM"
+      ],
+      "offered_titles": [
+        {
+          "topic": "IT Risk and Compliance",
+          "title": "Analisis Risiko TI dengan framework COBIT 2019 dan ISO/SNI 31000",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "IT Risk and Compliance",
+          "title": "Analisis Risiko TI berbasis Vulnerability analisys dengan ZAP Owasp",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "IT Risk and Compliance",
+          "title": "Implementasi pengelolaan Risiko TI dengan COBIT 2019, ISO/SNI 27001 dan ISO/SNI 31000",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Enterprise Architecture dan BPM",
+          "title": "Penerapan Process Mining untuk deteksi fraud dan risiko keamanan informasi",
+          "note": "menggunakan event log, dengan tools DISCO/ PROM",
+          "ta_pkm": false,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Enterprise Architecture dan BPM",
+          "title": "Peran EA untuk organisasi nirlaba dan pemerintahan",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Enterprise Architecture dan BPM",
+          "title": "Implementasi Framework EA dan Archimate untuk organisasi",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Enterprise Architecture dan BPM",
+          "title": "Evaluasi proses bisnis organisasi untuk meningkatkan resiliensi bisnis",
+          "note": "evaluasi berbasis analisis vulnerability",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Nur Aini Rakhmawati",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "Database",
+        "Ethics",
+        "Data Integration"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Database",
+          "title": "ElasticSearch untuk Sistem Pencarian halal di halal.addi.is.its.ac.id",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": null
+        },
+        {
+          "topic": "Database",
+          "title": "Optimasi kinerja Halal Wave berbasis geolokasi https://halalwave.vercel.app/",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Database",
+          "title": "Generative AI LLM + Knowledge graph l",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Database",
+          "title": "Generative AI untuk Fatwa halal MUI",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Ethics",
+          "title": "Community Detection Using DNA (less code)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Ethics",
+          "title": "LLM and Law https://github.com/Jeryi- Sun/LLM-and-Law",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Ethics",
+          "title": "Fairness in AI (petunjuk : readme)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Ethics",
+          "title": "Linked Open Data for Indonesia Law",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": false
+        },
+        {
+          "topic": "Data Integration",
+          "title": "Data integration using Machine Learning/Deep learning (contoh: paper)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Data Integration",
+          "title": "Neuro-symbolic AI",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Data Integration",
+          "title": "Knowledge Graph for data integration",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        }
+      ]
+    },
+    {
+      "name": "Faizal Johan Atletiko",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "Web App",
+        "Mobile App"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Web App",
+          "title": "Pengembangan Web dengan advance Java Script",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Web App",
+          "title": "Visualisasi Pemetaan Produk Halal",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Mobile App",
+          "title": "1.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Mobile App",
+          "title": "2.",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Aris Tjahyanto",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "All about CHATBOT All about CHATBOT",
+        "Objek untuk chatbot boleh bebas"
+      ],
+      "offered_titles": [
+        {
+          "topic": "All about CHATBOT All about CHATBOT",
+          "title": "Chatbot untuk Membantu Konseling Berbasis Alkitabiah dengan Menggunakan NLP Dan Sentiment Analysis Dalam Memahami Kondisi Emosi Pengguna (Jimmy Agustian Loekito)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "All about CHATBOT All about CHATBOT",
+          "title": "DESIGN AND DEVELOPMENT OF A CHATBOT TO ASSIST STUDENTS FOR COMPLETING THEIR STUDY PLAN FORM IN ITS INFORMATION SYSTEMS (MATEO RAKA ARTANTO PUTRANDONO)",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "All about CHATBOT All about CHATBOT",
+          "title": "THE DEVELOPMENT OF THE CHATBOT FOR MBKM IN THE INSTITUT TEKNOLOGI SEPULUH NOPEMBER (FAYZAL RAHMAN)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Objek untuk chatbot boleh bebas",
+          "title": "Misal untuk bidang pertanian, pendidikan, hukum, sosial, agama, dan sebagainya. Silahkan untuk judul agar diusulkan apabila tertarik untuk mengembangkan chatbot.",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        }
+      ]
+    },
+    {
+      "name": "Rarasmaya Indraswari",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "Machine & deep learning for numeric, text, image, and video processing"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Surveillance system",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": true,
+          "disertasi": true
+        },
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Computer -aided diagnosis (CAD) / sistem bantu diagnosis penyakit",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Chatbot",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Peningkatan performa algoritma machine dan deep learning, khususnya terkait imbalanced dataset",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Multimodal learning --> pembuatan sistem / aplikasi dengan input 2 / lebih jenis data (misal: visual question answering)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Machine & deep learning for numeric, text, image, and video processing",
+          "title": "Catatan: Saya menyediakan PC dengan GPU RTX 3060 di lab ADDI, bisa dipakai bimbingan saya yang membutuhkan",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Irmasari Hafidz",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "Data Visualization",
+        "LLM",
+        "UI UX",
+        "Open Data",
+        "NLP"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Data Visualization",
+          "title": "Project with PT XYZ: Dashboard dan Pemetaan Teknologi untuk Analisis Risiko IT dan Land Subsidence Current Project Lab ADDI with PT XYZ (Bidang Energi, Minyak dan Gas Bumi), possible: survey lokasi, ada pakar dan sudah ada data, needed 1 person (urgent)",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "LLM",
+          "title": "Chatbot x LLM Exploring Deepseek",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "UI UX",
+          "title": "Design Thinking UX x UI study",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Open Data",
+          "title": "Open Data Untuk Kota/ Negara",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Open Data",
+          "title": "Open Data di berbagai topik: Energi, Transportasi, Kesehatan, Climate Change",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Open Data",
+          "title": "Open Data for Research: mempersiapkan data yang bisa digunakan untuk riset-riset lain, e,g, see IEEE dataport Contoh open data: IEEE dataport https://ieee-dataport.org/datasets European Languange Grid https://live.european- language-grid.eu/",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "NLP",
+          "title": "• NER untuk teks kesehatan (contoh paper di https://proceedings.mlr.press/v184/raza22a )",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "NLP",
+          "title": "• Deteksi Symptom dan Gejala & Deep Learning dalam teks kesehatan Contoh: Paper di https://ieeexplore.ieee.org/abstract/document/9591436",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        },
+        {
+          "topic": "Data Visualization",
+          "title": "• Data Visualization--Knowledge Graph for ADE/ Adverse Drug Extraction for Indonesian health dataset Contoh studi kasus: twitter, artikel berita (Kumparan, Detik, Reddit) dengan hashtag #diabetes #(isi penyakit) Contoh paper: https://www.nature.com/articles/s41598-017- 05778-z • Data Visualization--Interactive dashboard with Python o Data Visualization: Pembuatan Sistem Dasbor Interaktif untuk Memonitor Ketimpangan Sekolah Berdasarkan Ketersediaan Fasilitas TIK",
+          "note": "",
+          "ta_pkm": true,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Data Visualization",
+          "title": "Contoh: https://fse.studenttheses.ub.rug.nl/15605/1/bsc- thesis3.pdf Python package for vis: see paper https://ieeexplore.ieee.org/abstract/document/10292630",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    },
+    {
+      "name": "Radityo Prasetianto Wibowo",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "offered_topics": [
+        "Data- Intensive- Systems Gamification"
+      ],
+      "offered_titles": [
+        {
+          "topic": "Data- Intensive- Systems Gamification",
+          "title": "Topik : Rancang Bangun Aplikasi Pembelajaran SQL / NoSQL Memanfaatkan Gamifikasi",
+          "note": "",
+          "ta_pkm": false,
+          "tesis": false,
+          "disertasi": false
+        },
+        {
+          "topic": "Data- Intensive- Systems Gamification",
+          "title": "Topik : Rancang Bangun Game Pembelajaran SQL / NoSQL",
+          "note": "",
+          "ta_pkm": null,
+          "tesis": null,
+          "disertasi": null
+        }
+      ]
+    }
+  ]
+}

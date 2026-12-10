@@ -1,0 +1,2 @@
+pca_dim,fastrp_dim,property_ratio,iteration_weights,train_nodes,train_rels,held_out_theses,candidate_lecturers,auc_roc,pr_auc,hit_at_1,hit_at_1_count,hit_at_3,hit_at_3_count,hit_at_5,hit_at_5_count,mrr
+128,512,0.7,"[0.0, 1.0, 0.7, 0.3]",5683,27758,207,40,0.9034,0.3719,0.5169,107/207,0.744,154/207,0.8213,170/207,0.6508

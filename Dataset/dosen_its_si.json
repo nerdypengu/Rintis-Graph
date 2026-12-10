@@ -1,0 +1,722 @@
+{
+  "source_url": "https://www.its.ac.id/si/daftar-dosen/",
+  "total_labs": 5,
+  "total_dosen": 40,
+  "dosen_with_explicit_topics": 24,
+  "labs": [
+    {
+      "lab_name": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_focus": "Isu strategis yang menjadi basis dan fokus penelitian laboratorium Infrastruktur dan Keamanan Teknologi Informasi adalah Infrastruktur Teknologi Informasi (Fokus pada Middle Layer ke Bawah dari OSI Layer), Energi dan Military Defense"
+    },
+    {
+      "lab_name": "Manajemen Sistem Informasi",
+      "lab_focus": "Manajemen Sistem Informasi (MSI) menaungi berbagai riset keahlian Sistem Informasi mulai dari aspek strategis, manajemen proyek, peningkatan performa proses bisnis dengan dukungan SI/TI sampai pada evaluasi kinerja TI dalam mendukung organisasi."
+    },
+    {
+      "lab_name": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_focus": "Lab. RDIB menaungi beberapa mata kuliah pilihan bagi mahasiswa semester akhir sebagai berikut : Penggalian Data dan Analitika Bisnis, Riset Operasi Lanjut,Teknik Peramalan dan Sistem Pendukung Keputusan."
+    },
+    {
+      "lab_name": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_focus": "Isu strategis yang menjadi dasar dan fokus penelitian Laboratorium Akuisisi Data dan Diseminasi Informasi adalah pemanfaatan Teknologi Informasi dan Komunikasi untuk pengembangan transparansi dan pengayaan informasi publik."
+    },
+    {
+      "lab_name": "Sistem Enterprise",
+      "lab_focus": "Laboratorium Sistem Enterprise (Lab. SE) berdiri pada semester gasal 2015/2016, menaungi beberapa mata kuliah pilihan bagi mahasiswa semester akhir seperti Sistem ERP, E-Business dan Perencanaan Keberlangsungan Bisnis"
+    }
+  ],
+  "dosen": [
+    {
+      "name": "Bambang Setiawan",
+      "full_name": "Ass. Prof. Dr. Bambang Setiawan, S.Kom, M.T",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "Infrastruktur & Keamanan Teknologi Informasi (IKTI)",
+      "research_topics": [
+        "Privacy and Data Security",
+        "Information Security",
+        "Governance Behavioral",
+        "Information Security",
+        "IT Strategic Planning",
+        "Risk Management",
+        "Accounting Information System"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "b.setiawan@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-bambang-setiawan/"
+    },
+    {
+      "name": "Febriliyan Samopa",
+      "full_name": "Assoc. Prof. Dr. Eng. Febriliyan Samopa S.Kom, M.Kom",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "Infrastruktur & Keamanan Teknologi Informasi (IKTI)",
+      "research_topics": [
+        "IoT & Embedded System",
+        "Image & Pattern Processing",
+        "Intelligent Networks & Security",
+        "Green Computing",
+        "Augmented & Virtual Reality"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "iyan@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-febriliyan-samopa/"
+    },
+    {
+      "name": "Nisfu Asrul Sani",
+      "full_name": "Nisfu Asrul Sani, S.Kom., M.Sc.",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Bahasa Pemrograman",
+        "Pengantar Sistem Operasi",
+        "Algoritma Dan Struktur Data",
+        "Keamanan Aset Informasi"
+      ],
+      "jabatan": "Asisten Ahli",
+      "email": "soni@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-nisfu-asrul-sani/"
+    },
+    {
+      "name": "Bekti Cahyo Hidayanto",
+      "full_name": "Bekti Cahyo Hidayanto, S.Si., M.Kom.",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Desain dan Manajemen Jaringan Komputer",
+        "Forensika Digital",
+        "Keamanan Aset Informasi"
+      ],
+      "jabatan": "Asisten Ahli",
+      "email": "bekticahyo@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-bekti-cahyo-hidayanto/"
+    },
+    {
+      "name": "Izzat Aulia Akbar",
+      "full_name": "Ass. Prof. Izzat Aulia Akbar, S.Kom., M.Eng., Ph.D.",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "Infrastruktur & Keamanan Teknologi Informasi (IKTI)",
+      "research_topics": [
+        "Biomedical Engineering",
+        "Signal Processing",
+        "Software Engineering",
+        "Artificial Intelligence",
+        "Health Information System",
+        "Sistem deteksi dan prediksi kesehatan manusia",
+        "Health application development and analysis",
+        "Human biosignal analysis",
+        "Safety app development and analysis",
+        "Information security apps and analysis"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "izzat@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-izzat-aulia-akbar-2/"
+    },
+    {
+      "name": "Yogantara S Darmawan",
+      "full_name": "Yogantara S. Dharmawan S.Kom., MBusProcessMgt.",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Implementasi Perangkat Lunak",
+        "Evaluasi dan Audit TI",
+        "Rekayasa Kebutuhan Perangkat Lunak"
+      ],
+      "jabatan": "Dosen",
+      "email": "yogantara@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/profil-yogantara-s-dharmawan/"
+    },
+    {
+      "name": "Dimas Agung Perkasa",
+      "full_name": "Dimas Agung Perkasa, S.Kom., M.Kom.",
+      "lab_affiliation": "Infrastruktur dan Keamanan Teknologi Informasi",
+      "lab_profile_label": "Infrastruktur & Keamanan Teknologi Informasi (IKTI)",
+      "research_topics": [
+        "Human Centered Cybersecurity",
+        "Information Security Awareness",
+        "Information security management system (ISMS)"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Asisten Ahli",
+      "email": "dimas.perkasa@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/dimas-agung-perkasa"
+    },
+    {
+      "name": "Reny Nadlifatin",
+      "full_name": "Ass. Prof. Reny Nadlifatin, S.Kom., MBA., Ph.D",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "Manajemen Sistem Informasi (MSI)",
+      "research_topics": [
+        "Pemasaran dan Bisnis",
+        "Perilaku Manusia dan Teknologi Informasi"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "reny@its.ac.id; reny.nadlifatin@gmail.com",
+      "profile_url": "https://www.its.ac.id/si/reny-nadlifatin-s-kom-mba-ph-d/"
+    },
+    {
+      "name": "Achmad Holil Noor Ali",
+      "full_name": "Ir. Achmad Holil Noor Ali, M.Kom.",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Perencanaan Strategis SI/TI",
+        "Manajemen Proyek TI",
+        "Kepemimpinan dan Ketrampilan Interpersonal",
+        "Tata Kelola TI"
+      ],
+      "jabatan": "Lektor",
+      "email": "holil@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-achmad-holil-noor-ali/"
+    },
+    {
+      "name": "Apol Pribadi",
+      "full_name": "Assoc. Prof. Dr. Apol Pribadi, S.T, M.T",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "Manajemen Sistem Informasi (MSI)",
+      "research_topics": [
+        "IT Business Value, IT investment",
+        "Business Continuity ECommerce",
+        "IT & Organisasi",
+        "Qualitative Approach (Narrative, Grounded, Fenomenology, Case Study, Ethnography)",
+        "IT Strategic Alignment and Digital Transformation"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "apol@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-apol-pribadi/"
+    },
+    {
+      "name": "Tony Dwi Susanto",
+      "full_name": "Assoc. Prof.Tony Dwi Susanto, S.T., M.T., Ph.D (ITIL, COBIT, TOGAF)",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "Manajemen Sistem Informasi (MSI)",
+      "research_topics": [
+        "Smart City",
+        "Digital Government (eGovernment)",
+        "IT Management & Governance",
+        "IT Adoption"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "tony@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-tony-dwi-susanto/"
+    },
+    {
+      "name": "Feby Artwodini Muqtadiroh",
+      "full_name": "Dr. Feby Artwodini Muqtadiroh, S.Kom., M.T.",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "Manajemen Sistem Informasi (MSI)",
+      "research_topics": [
+        "Technology and Education",
+        "E-Learning",
+        "Decision-Making",
+        "IS/IT Evaluation",
+        "Requirement Engineering",
+        "Machine Learning"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "feby@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-feby-artwodini-muqtadiroh/"
+    },
+    {
+      "name": "Hanim Maria Astuti",
+      "full_name": "Hanim Maria Astuti, S.Kom., M.Sc., Ph.D",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Manajemen Risiko TI",
+        "Pengukuran Kinerja dan Evaluasi TI",
+        "Manajemen Kualitas SI/T"
+      ],
+      "jabatan": "Asisten ahli",
+      "email": "hanim@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-hanim-maria-astuti/"
+    },
+    {
+      "name": "Anisah Herdiyanti Prabowo",
+      "full_name": "Anisah Herdiyanti, S.Kom., M.Sc., Ph.D",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Manajemen Layanan TI",
+        "Audit SI",
+        "Perencanaan Strategis SI/TI",
+        "Tata Kelola TI"
+      ],
+      "jabatan": "–",
+      "email": "anisah@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-anisah-herdiyanti-prabowo/"
+    },
+    {
+      "name": "Sholiq",
+      "full_name": "Prof. Dr. Sholiq, ST, M.Kom, M.SA",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "Manajemen Sistem Informasi (MSI)",
+      "research_topics": [
+        "Software Costing Software Metric",
+        "IS/IT Strategic Planning",
+        "Requirement Engineering",
+        "Project Management"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Guru Besar",
+      "email": "sholiq@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-sholiq/"
+    },
+    {
+      "name": "Rizal Risnanda Hutama",
+      "full_name": "Rizal Risnanda Hutama, S.Kom., M.Kom",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Sistem Basis Data",
+        "Manajemen Layanan Teknologi Informasi",
+        "Tata Kelola Teknologi Informasi"
+      ],
+      "jabatan": "",
+      "email": "r.risnanda@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/rizal-risnanda-hutama/"
+    },
+    {
+      "name": "Eko Wahyu Tyas Darmaningrat",
+      "full_name": "Eko Wahyu Tyas D., S.Kom., M.BA., Ph.D",
+      "lab_affiliation": "Manajemen Sistem Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Logika dan Struktur Diskrit",
+        "Manajemen Proyek TI",
+        "Manajemen Layanan TI",
+        "Manajemen Risiko TI"
+      ],
+      "jabatan": "Asisten Ahli",
+      "email": "tyas@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-eko-wahyu-tyas-darmaningrat/"
+    },
+    {
+      "name": "Arif Djunaidy",
+      "full_name": "Prof. Ir. Arif Djunaidy, M.Sc, Ph.D",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Data & Knowledge management and engineering",
+        "Data mining (classification, clustering, anomaly detection, association analysis)",
+        "Data modeling & analytics using machine and deep learning Data-driven decision making"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Profesor",
+      "email": "adjunaidy@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-arif-djunaidy/"
+    },
+    {
+      "name": "Wiwik Anggraeni",
+      "full_name": "Prof. Dr Wiwik Anggraeni, S.Si, M.Kom",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Predictive Analytics Business Analytics",
+        "Modeling Forecasting",
+        "Optimization"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Profesor",
+      "email": "wiwik@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-wiwik-anggraeni/"
+    },
+    {
+      "name": "Amalia Utamima",
+      "full_name": "Assoc. Prof. Amalia Utamima, S.Kom, M.BA, Ph.D.",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Real-case Optimization",
+        "Evolutionary Algorithms",
+        "Machine Learning"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "utamima@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-amalia-utamima/"
+    },
+    {
+      "name": "Ahmad Muklason",
+      "full_name": "Prof. Ir. Ahmad Muklason, S.Kom, M.Sc., Ph.D.",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Machine Learning & Sains Data",
+        "Combinatorial Optimization Problem",
+        "Meta-heuristics/Hyper-heuristics",
+        "Urban Computing",
+        "Ubiquitous Intelligent Healthcare Systems"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Guru Besar",
+      "email": "mukhlason@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-ahmad-muklason/"
+    },
+    {
+      "name": "Faizal Mahananto",
+      "full_name": "Ass. Prof. Faizal Mahananto, S.Kom., M.Eng., Ph.D.",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Healthcare Information systems",
+        "Artificial intelligence in healthcare",
+        "Computational physiology in information systems",
+        "Telemonitoring Bio-sensing for information systems"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "fmahananto@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-faizal-mahananto/"
+    },
+    {
+      "name": "Retno Aulia Vinarti",
+      "full_name": "Retno Aulia Vinarti, S.Kom, M.Kom., Ph.D",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data & Intelegensi Bisnis (RDIB)",
+      "research_topics": [
+        "Health Informatics",
+        "Expert Systems",
+        "Knowledge Engineering",
+        "Forecasting dan Predictions",
+        "Data Mining"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor",
+      "email": "zahra_17@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-retno-aulia-vinarti/"
+    },
+    {
+      "name": "Edwin Riksakomara",
+      "full_name": "Edwin Riksakomara, S.Kom., M.T.",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Riset Operasi",
+        "e-Business",
+        "Arsitektur SI TI Perusahaan",
+        "Kecerdasan Bisnis",
+        "Sistem Cerdas"
+      ],
+      "jabatan": "Lektor",
+      "email": "erk@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-edwin-riksakomara/"
+    },
+    {
+      "name": "Raras Tyasnurita",
+      "full_name": "Raras Tyasnurita, S.Kom., M.BA.",
+      "lab_affiliation": "Rekayasa Data dan Inteligensi Bisnis",
+      "lab_profile_label": "Rekayasa Data dan Inteligensi Bisnis (RDIB)",
+      "research_topics": [
+        "Manajemen Sains",
+        "Analitika Prediktif",
+        "Analitika Preskriptif",
+        "Data dalam narası"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor",
+      "email": "raras.tyasnurita@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-raras-tyasnurita/"
+    },
+    {
+      "name": "Faizal Johan Atletiko",
+      "full_name": "Faizal Johan Atletiko, S.Kom, MT. (Kalab ADDI)",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Pemrograman Web",
+        "Rancang Bangun Perangkat Lunak",
+        "Desain Pengalaman Pengguna"
+      ],
+      "jabatan": "Lektor",
+      "email": "faisal@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-faizal-johan-atletiko/"
+    },
+    {
+      "name": "Nur Aini Rakhmawati",
+      "full_name": "Prof. Nur Aini Rakhmawati, S.Kom, M.Sc.Eng., Ph.D",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "Akuisisi Data dan Deseminasi Informasi (ADDI)",
+      "research_topics": [
+        "Knowledge graph",
+        "Big data",
+        "Social network analysis",
+        "Ethics in IT (privacy, IT Law)"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "nur.aini@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-nur-aini-rakhmawati/"
+    },
+    {
+      "name": "Aris Tjahyanto",
+      "full_name": "Assoc. Prof.Dr. Ir. Aris Tjahyanto, M.Kom",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "Akuisisi Data dan Deseminasi Informasi (ADDI)",
+      "research_topics": [
+        "Biometrics authentication Artificial Intelligence in security systems",
+        "Chatbot development, Service Oriented Architecture",
+        "Natural Language Processing"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "aristj@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-aris-tjahyanto/"
+    },
+    {
+      "name": "Radityo Prasetianto Wibowo",
+      "full_name": "Radityo Prasetianto Wibowo, S.Kom, M.Kom.",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Pemrograman Berbasis Objek",
+        "Konstruksi dan Pengujian Perangkat Lunak",
+        "Manajemen dan Administrasi Basis Data",
+        "Pemrograman Berbasis Web"
+      ],
+      "jabatan": "Asisten Ahli",
+      "email": "radityo_pw[at]is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-radityo-prasetianto-wibowo/"
+    },
+    {
+      "name": "Renny Pradina",
+      "full_name": "Renny Pradina, S.T., M.T.",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Bahasa Pemrograman",
+        "Statistika",
+        "Kecerdasan Bisnis",
+        "Algoritma dan Struktur Data",
+        "Sistem Cerdas"
+      ],
+      "jabatan": "Asisten Ahli",
+      "email": "renny@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-renny-pradina-k/"
+    },
+    {
+      "name": "Irmasari Hafidz",
+      "full_name": "Irmasari Hafidz, S.Kom., M.Sc.",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Sistem dan Teknologi Informasi",
+        "Perencanaan Sumber Daya Perusahaan",
+        "Desain Basis Data",
+        "Etika Profesi SI"
+      ],
+      "jabatan": "Asiten Ahli",
+      "email": "irma@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-irmasari-hafidz/"
+    },
+    {
+      "name": "Rarasmaya Indraswari",
+      "full_name": "Dr. Rarasmaya Indraswari, S.Kom.",
+      "lab_affiliation": "Akuisisi Data dan Diseminasi Informasi",
+      "lab_profile_label": "ADDI (Akuisisi Data dan DIsseminasi Informasi)",
+      "research_topics": [
+        "Data Mining",
+        "Machine Learning",
+        "Image Processing",
+        "Computer Vision",
+        "Multimodal Deep Learning"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [
+        "Data pada Pangkalan Data Perguruan Tinggi"
+      ],
+      "jabatan": "Kepala Laboratorium Akuisisi Data & Diseminasi Informasi (ADDI)",
+      "email": "raras@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/profil-rarasmaya-indraswari/"
+    },
+    {
+      "name": "Mahendrawathi",
+      "full_name": "Prof. Mahendrawathi ER., ST, M.Sc., Ph.D",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "Sistem Enterprise (SE)",
+      "research_topics": [
+        "Business Process Management",
+        "Enterprise Systems",
+        "Supply Chain Management",
+        "Digital Business"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Professor",
+      "email": "mahendra_w@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-mahendrawathi-er/"
+    },
+    {
+      "name": "Erma Suryani",
+      "full_name": "Prof. Erma Suryani, ST, MT, Ph.D",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "Sistem Enterprise (SE)",
+      "research_topics": [
+        "Sustainable Transporattion Systems",
+        "Smart Agriculture",
+        "System Dynamics Model Driven Decision Support Systems",
+        "Modeling and Simulation",
+        "Industrial IOT",
+        "Sustainable Energy Systems",
+        "Decarbonizing Marine Transportation"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Profesor",
+      "email": "erma@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-erma-suryani/"
+    },
+    {
+      "name": "Arif Wibisono",
+      "full_name": "Assoc. Prof. Arif Wibisono, S.Kom., M.Sc., Ph.D.",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "Sistem enterprise (SE)",
+      "research_topics": [
+        "Qualitative Research in IS",
+        "Business Process Management",
+        "Organizational Routines",
+        "Data Governance",
+        "Data Quality Workarounds"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "wibisono@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-arif-wibisono/"
+    },
+    {
+      "name": "Mudjahidin",
+      "full_name": "Ass. Prof. Dr. Mudjahidin, S.T, M.T",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "Sistem Enterprise (SE)",
+      "research_topics": [
+        "Customer Relationship Management",
+        "Digital Bisnis (e-Business)",
+        "System Dynamics Modelling",
+        "Business Reliability"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Lektor Kepala",
+      "email": "mudjahidin@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-mudjahidin/"
+    },
+    {
+      "name": "Andre Parvian Aristio",
+      "full_name": "Andre Parvian Aristio, S.Kom., M.Sc.",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Manajemen dan Organisasi",
+        "Desain dan Manajemen Proses Bisnis",
+        "Pengantar Basis Data",
+        "Keamanan Aset Informasi",
+        "Manajemen dan Administrasi Basis Data"
+      ],
+      "jabatan": "Lektor",
+      "email": "parvian@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-andre-parvian-aristio/"
+    },
+    {
+      "name": "Ika Nurkasanah",
+      "full_name": "Ika Nurkasanah, S.Kom, M.Sc.",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Manajemen Proses Bisnis",
+        "Manajemen Rantai Pasok",
+        "Sistem Enterprise"
+      ],
+      "jabatan": "Kasub Unit Promosi dan Citra Institusi",
+      "email": "ika@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-ika-nurkasanah/"
+    },
+    {
+      "name": "Rully Agus Hendrawan",
+      "full_name": "Rully Agus Hendrawan, M.Eng. (Kalab SE)",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "",
+      "research_topics": [],
+      "has_explicit_topics": false,
+      "courses_taught": [
+        "Pengantar Basis Data",
+        "Kecerdasan Bisnis",
+        "Desain Basis Data",
+        "e-Business",
+        "Interaksi Manusia dan Komputer"
+      ],
+      "jabatan": "Lektor",
+      "email": "eraha@is.its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/id/profil-rully-agus-hendrawan/"
+    },
+    {
+      "name": "Rahmatika Jagad Pramundito",
+      "full_name": "Rahmatika Jagad Pramundito, S.Kom., M.Kom.",
+      "lab_affiliation": "Sistem Enterprise",
+      "lab_profile_label": "",
+      "research_topics": [
+        "System Dynamics Model Driven Decision Making",
+        "Smart Agriculture",
+        "Business Process Management"
+      ],
+      "has_explicit_topics": true,
+      "courses_taught": [],
+      "jabatan": "Asisten Ahli",
+      "email": "pramundito@its.ac.id",
+      "profile_url": "https://www.its.ac.id/si/rahmatika-jagad-pramundito"
+    }
+  ]
+}

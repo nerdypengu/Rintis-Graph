@@ -1,0 +1,118 @@
+services:
+  neo4j:
+    image: neo4j:latest
+    container_name: rintis-neo4j
+    ports:
+      - "7474:7474" # Neo4j Browser (HTTP)
+      - "7687:7687" # Bolt protocol
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/password123}
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: gds.*
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 2G
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    restart: unless-stopped
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rintis-mcp
+    ports:
+      - "8000:8000"
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-password123}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-qwen3-embedding:4b}
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      MCP_PATH: /mcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - neo4j
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: rintis-cloudflared
+    command: tunnel --no-autoupdate --url http://mcp:8000
+    depends_on:
+      - mcp
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: rintis-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rintis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rintis_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-rintis_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rintis} -d ${POSTGRES_DB:-rintis_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: rintis-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rintis-backend
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-rintis}:${POSTGRES_PASSWORD:-rintis_secret}@postgres:5432/${POSTGRES_DB:-rintis_db}
+      REDIS_URL: redis://redis:6379/0
+      GATEWAY_BASE_URL: http://host.docker.internal:8080/v1
+      MCP_SERVER_URL: http://mcp:8000/mcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mcp:
+        condition: service_started
+    restart: unless-stopped
+
+  cloudflared-backend:
+    image: cloudflare/cloudflared:latest
+    container_name: rintis-cloudflared-backend
+    env_file:
+      - ./backend/.env
+    command: tunnel --no-autoupdate run
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  postgres_data:
+  redis_data:
