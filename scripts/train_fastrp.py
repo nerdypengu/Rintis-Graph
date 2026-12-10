@@ -70,7 +70,7 @@ def main() -> None:
         write_property="fastrp_embedding",
         embedding_dimension=FASTRP_DIM,
         feature_properties=["text_pca"],
-        property_ratio=0.7,
+        property_ratio=0.85,
         relationship_weight_property="weight",
         iteration_weights=[0.0, 1.0, 0.7, 0.3],
         normalization_strength=-0.5,
