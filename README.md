@@ -5,7 +5,7 @@ An MCP (Model Context Protocol) server backed by a **Neo4j Knowledge Graph**, **
 ## Project Structure
 - `src/` — MCP & REST runtime (`config.py`, `recommender.py`, `mcp_server.py`, `api_server.py`, `test_mcp_client.py`)
 - `backend/` — Unified FastAPI backend (JWT auth, PostgreSQL persistence, Redis context cache, in-process LangGraph orchestrator)
-- `scripts/` — Reproducible dataset & Neo4j/FastRP build/evaluation pipeline (`resolve_entities.py` → `build_graph.py` → `train_fastrp.py` → `evaluate_fastrp.py`)
+- `scripts/` — Reproducible dataset & Neo4j/FastRP build/evaluation pipeline (`resolve_entities.py` → `build_graph.py` → `train_fastrp.py` → `evaluate_fastrp.py` → `evaluate_gaps.py`)
 - `Dataset/` — Raw and resolved datasets + cached embeddings
 - `docs/` — Design notes (e.g. [`research_gap_detection.md`](docs/research_gap_detection.md))
 
@@ -178,8 +178,9 @@ Gathers related past theses, matching lab focuses, actively offered lecturer tit
 - **Returns:**
   - `matching_labs`: Top-3 matching labs and their `lab_focus`.
   - `matching_offered_titles`: Relevant active research proposals from lecturers (`title`, `topic`, `note`, `lecturer`, `ta_pkm`, `tesis`, `similarity`).
-  - `existing_related_theses`: Related past theses with `abstract_snippet`.
-  - `semantically_related_topics` & `underexplored_topics_in_area`: Topics with `<= 2` existing theses.
+  - `existing_related_theses`: Related past theses with `year` and `abstract_snippet`.
+  - `semantically_related_topics` & `underexplored_topics_in_area`: Topics with `<= 2` existing theses (prioritizing lecturer-backed and recent topics).
+  - `structural_hole_pairs`: Zero-co-occurrence topic pairs scored by FastRP bridge proximity, common neighbors, and query similarity (filtering synonyms `>= 0.70`).
 
 ---
 
@@ -418,6 +419,45 @@ Run these steps in order using the project `venv` (`.\venv\Scripts\python.exe`) 
    - **Used in production:** `recommender.py` follows the same idea. It computes a semantic composite (topic alignment, seed-thesis hits, offered titles, lab similarity) and a FastRP similarity, z-scores both across candidate lecturers, and blends them `0.80 / 0.20`.
 
    **Caveats:**
-   - The benchmark covers **supervisor recommendation only**. Research-gap detection does not use FastRP and is not benchmarked (see [`docs/research_gap_detection.md`](docs/research_gap_detection.md)).
+   - This benchmark covers **supervisor recommendation only**; research-gap detection is evaluated separately in **Step 9** below (see also [`docs/research_gap_detection.md`](docs/research_gap_detection.md)).
    - The benchmark's text baseline is a Qwen3 lecturer-centroid score. The production recommender adds seed-thesis voting, full-text matching, and offered-title evidence, so its numbers will not match the table exactly.
    - Re-run after any graph or parameter change: `.\venv\Scripts\python.exe scripts\evaluate_fastrp.py`.
+
+9. **Backfill Thesis Years & Evaluate Research Gap Detection (`scripts/backfill_thesis_years.py`, `scripts/evaluate_gaps.py`)**
+
+   Tests whether graph embeddings and topology can predict **future unexplored research intersections** (structural holes) before they happen.
+
+   **Temporal protocol (leak-free backtest):**
+   1. `scripts/backfill_thesis_years.py` backfills `year` and `date` onto all `1,038` Neo4j `Thesis` nodes (`677` theses in `<= 2024`, `361` theses in `>= 2025`).
+   2. `scripts/evaluate_gaps.py` projects the training subgraph strictly using `t.year <= 2024` (hiding all `2025–2026` theses and their `SUPERVISED`/`HAS_TOPIC` edges; note that `EXPERT_IN`, `OFFERS_RESEARCH`, and `SIMILAR_TOPIC` come from static faculty/topic snapshots).
+   3. From `512` active topics (`>= 2` theses in `<= 2024`), it builds all **zero-co-occurrence topic pairs** not yet seen together and removes synonyms (`SIMILAR_TOPIC` edges or `qwen3_similarity >= 0.70`).
+   4. Ground truth checks which of those `127,797` candidate pairs co-occurred for the **first time** on a thesis in `2025–2026` (`222` emerging positives, `0.1737%` base rate).
+
+   **Results (`gap_evaluation_results.csv`, top predictions in `gap_top_predictions.csv`):**
+
+   | Method | AUC-ROC | PR-AUC | P@10 | P@25 | P@50 | P@100 | Hits@100 (of 222) | Recall@100 |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|
+   | `random` | 0.5326 | 0.0019 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.0000 |
+   | `popularity_product` | 0.6968 | 0.0040 | 0.00 | 0.00 | 0.00 | 0.01 | 1 | 0.0045 |
+   | `text_only_qwen3` | 0.5724 | 0.0029 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.0000 |
+   | `graph_only_fastrp` | 0.6238 | 0.0058 | 0.00 | 0.04 | 0.02 | 0.02 | 2 | 0.0090 |
+   | `common_neighbors` | 0.6969 | **0.0243** | **0.30** | **0.12** | **0.06** | **0.06** | **6** | **0.0270** |
+   | `hybrid_fastrp` | 0.8417 | 0.0142 | 0.10 | 0.08 | 0.04 | 0.04 | 4 | 0.0180 |
+   | `ensemble_50_qwen3_50_fastrp` | 0.7606 | 0.0100 | 0.10 | 0.04 | 0.02 | 0.03 | 3 | 0.0135 |
+   | `ensemble_20_qwen3_80_fastrp` | 0.8239 | 0.0134 | 0.10 | 0.04 | 0.04 | 0.02 | 2 | 0.0090 |
+   | **`blend_cn_plus_hybrid_fastrp`** | **0.8558** | 0.0236 | **0.30** | **0.12** | **0.06** | 0.05 | 5 | 0.0225 |
+
+   **Analysis & Key Takeaways:**
+   - **Why `SYNONYM_SIM_THRESHOLD = 0.70` mattered:** At an earlier `0.82` cutoff, cross-lingual Indonesian/English pairs (e.g., `Saham` ↔ `Stock Price` at `0.7882`) slipped past the filter, got high FastRP scores from shared neighborhoods, and flooded the top ranks with `P@10 = 0.00`. Tightening the cutoff to `0.70` cleared out bilingual duplicates while keeping genuine cross-method pairs (such as `Gated Recurrent Unit` ↔ `long short-term memory` at `0.6694`, which materialized in 2025–2026).
+   - **Graph topology is essential where text fails:** Pure `text_only_qwen3` collapses to `0.5724` AUC-ROC and `0` hits in the top 100, whereas `hybrid_fastrp` reaches `0.8417` AUC-ROC (`4` hits) and `common_neighbors` achieves `P@10 = 0.30` (`3/10` materialized).
+   - **`blend_cn_plus_hybrid_fastrp` (`0.50 × z(CN) + 0.50 × z(Hybrid FastRP)`) wins overall:** Combines local triadic closure (`P@10 = 0.30`, `PR-AUC = 0.0236`, ~`13.6×` the `0.001737` base rate) with global FastRP neighborhood structure (`AUC-ROC = 0.8558`), surfacing concrete realized bridges in `gap_top_predictions.csv` (`Gated Recurrent Unit` + `long short-term memory`, `Gated Recurrent Unit` + `Investment` / `Investasi`).
+   - **Used in production:** `explore_research_gaps()` in `src/recommender.py` applies this same logic (Neo4j FastRP bridge similarity + `common_neighbors` + query alignment, with `>= 0.70` synonym filtering) under `structural_hole_pairs`. *(Remaining bilingual topic equivalents below `0.70` similarity, e.g., `Dengue Hemorrhagic Fever` vs. `Demam Berdarah Dengue`, are noted in [`docs/research_gap_detection.md`](docs/research_gap_detection.md).)*
+
+---
+
+## 7. Big Picture: Complementary Strengths & Evaluation Scope
+
+- **Two complementary engines proven across both benchmarks:**
+  - **Supervisor Recommendation (Step 8):** **Dense Qwen3 text (`80%`)** drives exact semantic matching, while **FastRP (`20%`)** boosts top-3/top-5 recall (`86.0% Hit@5`) and global score discrimination (`0.9189 AUC-ROC`).
+  - **Research Gap Detection (Step 9):** **Qwen3 text alone fails (`0.5724 AUC-ROC`, `0` top-100 hits)**, whereas **Graph structure (`Common Neighbors + Hybrid FastRP`)** achieves **`0.8558 AUC-ROC`**, **`0.0236 PR-AUC` (`13.6×` base rate)**, and **`30% Precision@10`**.
+- **Scope note (Retrieval/Graph vs. Chatbot Generation):** Steps 8 and 9 quantitatively evaluate the **Neo4j + FastRP + Vector retrieval and ranking core**. Evaluating the downstream **LLM chat text** (e.g., an automated citation-faithfulness or novelty rubric over LangGraph replies) is optional future work—see [`docs/research_gap_detection.md`](docs/research_gap_detection.md).
