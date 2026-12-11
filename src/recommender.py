@@ -104,6 +104,7 @@ class RintisRecommender:
                t.abstract AS abstract,
                t.keywords AS keywords,
                t.lab_affiliation AS lab_affiliation,
+               t.year AS year,
                supervisors,
                authors,
                score AS similarity_score
@@ -407,20 +408,75 @@ class RintisRecommender:
                 )
             ]
 
-            semantic_topics = [
+            semantic_topics_raw = [
                 dict(r)
                 for r in session.run(
                     """
-                    CALL db.index.vector.queryNodes('topic_embedding_idx', 15, $query_vec)
+                    CALL db.index.vector.queryNodes('topic_embedding_idx', 20, $query_vec)
                     YIELD node AS tp, score
                     OPTIONAL MATCH (t:Thesis)-[:HAS_TOPIC]->(tp)
-                    WITH tp, score, count(t) AS thesis_count
-                    RETURN tp.name AS topic, thesis_count, round(score, 4) AS similarity
+                    OPTIONAL MATCH (d:Lecturer)-[:EXPERT_IN]->(tp)
+                    WITH tp, score,
+                         collect(DISTINCT t) AS theses,
+                         collect(DISTINCT d.name) AS expert_lecturers
+                    RETURN tp.normalized_name AS normalized_name,
+                           tp.name AS topic,
+                           tp.fastrp_embedding AS fastrp,
+                           tp.text_embedding AS text_vec,
+                           size(theses) AS thesis_count,
+                           size([x IN theses WHERE x.year >= 2024]) AS recent_thesis_count,
+                           reduce(mx = 0, x IN theses | CASE WHEN coalesce(x.year, 0) > mx THEN x.year ELSE mx END) AS latest_year,
+                           expert_lecturers,
+                           round(score, 4) AS similarity
                     ORDER BY similarity DESC
                     """,
                     query_vec=query_vec,
                 )
             ]
+
+            # Structural holes: active topic pairs in this semantic area with 0 shared theses (excluding synonyms)
+            active_norms = [
+                tp["normalized_name"]
+                for tp in semantic_topics_raw
+                if tp["thesis_count"] >= 2 or len(tp["expert_lecturers"]) >= 1
+            ]
+            seen_pairs: set[tuple[str, str]] = set()
+            cn_counts: dict[tuple[str, str], int] = {}
+            if len(active_norms) >= 2:
+                for row in session.run(
+                    """
+                    MATCH (t:Thesis)-[:HAS_TOPIC]->(tp1:Topic), (t)-[:HAS_TOPIC]->(tp2:Topic)
+                    WHERE tp1.normalized_name IN $norms
+                      AND tp2.normalized_name IN $norms
+                      AND tp1.normalized_name < tp2.normalized_name
+                    RETURN DISTINCT tp1.normalized_name AS a, tp2.normalized_name AS b
+                    """,
+                    norms=active_norms,
+                ):
+                    seen_pairs.add((row["a"], row["b"]))
+                for row in session.run(
+                    """
+                    MATCH (tp1:Topic)-[:SIMILAR_TOPIC]-(tp2:Topic)
+                    WHERE tp1.normalized_name IN $norms
+                      AND tp2.normalized_name IN $norms
+                      AND tp1.normalized_name < tp2.normalized_name
+                    RETURN DISTINCT tp1.normalized_name AS a, tp2.normalized_name AS b
+                    """,
+                    norms=active_norms,
+                ):
+                    seen_pairs.add((row["a"], row["b"]))
+                for row in session.run(
+                    """
+                    MATCH (tp1:Topic)<-[:HAS_TOPIC]-(:Thesis)-[:HAS_TOPIC]->(mid:Topic)<-[:HAS_TOPIC]-(:Thesis)-[:HAS_TOPIC]->(tp2:Topic)
+                    WHERE tp1.normalized_name IN $norms
+                      AND tp2.normalized_name IN $norms
+                      AND tp1.normalized_name < tp2.normalized_name
+                      AND mid <> tp1 AND mid <> tp2
+                    RETURN tp1.normalized_name AS a, tp2.normalized_name AS b, count(DISTINCT mid) AS cn
+                    """,
+                    norms=active_norms,
+                ):
+                    cn_counts[(row["a"], row["b"])] = int(row["cn"])
 
             matching_offered_titles = [
                 dict(r)
@@ -445,9 +501,81 @@ class RintisRecommender:
                 )
             ]
 
-        underexplored_topics = [
-            tp for tp in semantic_topics if tp["thesis_count"] <= 2
-        ][:6]
+        semantic_topics = [
+            {
+                "topic": tp["topic"],
+                "thesis_count": tp["thesis_count"],
+                "recent_thesis_count": tp["recent_thesis_count"],
+                "latest_year": tp["latest_year"] or None,
+                "expert_lecturers": tp["expert_lecturers"],
+                "similarity": tp["similarity"],
+            }
+            for tp in semantic_topics_raw[:15]
+        ]
+
+        # Prioritize under-explored topics backed by lecturers or recent work over 1-off legacy noise
+        underexplored_topics = sorted(
+            (tp for tp in semantic_topics if tp["thesis_count"] <= 2),
+            key=lambda tp: (
+                1 if tp["expert_lecturers"] else 0,
+                1 if tp["recent_thesis_count"] > 0 else 0,
+                tp["similarity"],
+            ),
+            reverse=True,
+        )[:6]
+
+        # Score zero-co-occurrence structural holes using FastRP bridge proximity + query relevance
+        active_by_norm = {
+            tp["normalized_name"]: tp
+            for tp in semantic_topics_raw
+            if tp["thesis_count"] >= 2 or len(tp["expert_lecturers"]) >= 1
+        }
+        active_list = list(active_by_norm.values())
+        structural_holes: list[dict[str, Any]] = []
+        for i in range(len(active_list)):
+            for j in range(i + 1, len(active_list)):
+                a, b = active_list[i], active_list[j]
+                pair_key = (
+                    (a["normalized_name"], b["normalized_name"])
+                    if a["normalized_name"] < b["normalized_name"]
+                    else (b["normalized_name"], a["normalized_name"])
+                )
+                if pair_key in seen_pairs:
+                    continue
+                if a.get("text_vec") and b.get("text_vec"):
+                    pair_text_sim = cosine_similarity(
+                        np.asarray(a["text_vec"], dtype=np.float32),
+                        np.asarray(b["text_vec"], dtype=np.float32),
+                    )
+                    # Skip synonym / bilingual-duplicate topic phrases so structural holes are genuinely distinct concepts
+                    if pair_text_sim >= 0.70:
+                        continue
+                fastrp_bridge = 0.0
+                if a.get("fastrp") and b.get("fastrp"):
+                    fastrp_bridge = max(
+                        cosine_similarity(
+                            np.asarray(a["fastrp"], dtype=np.float32),
+                            np.asarray(b["fastrp"], dtype=np.float32),
+                        ),
+                        0.0,
+                    )
+                cn = cn_counts.get(pair_key, 0)
+                cn_signal = min(math.log1p(cn) / math.log1p(10.0), 1.0)
+                avg_query_sim = 0.5 * (float(a["similarity"]) + float(b["similarity"]))
+                gap_score = 0.40 * fastrp_bridge + 0.25 * cn_signal + 0.35 * avg_query_sim
+                combined_experts = sorted(set(a["expert_lecturers"]) | set(b["expert_lecturers"]))
+                structural_holes.append({
+                    "topic_a": a["topic"],
+                    "topic_b": b["topic"],
+                    "topic_a_theses": a["thesis_count"],
+                    "topic_b_theses": b["thesis_count"],
+                    "co_occurrence_count": 0,
+                    "common_neighbors": cn,
+                    "fastrp_bridge_score": round(fastrp_bridge, 4),
+                    "gap_score": round(gap_score, 4),
+                    "potential_supervisors": combined_experts[:5],
+                })
+        structural_holes.sort(key=lambda x: x["gap_score"], reverse=True)
 
         return {
             "matching_labs": matching_labs,
@@ -456,6 +584,7 @@ class RintisRecommender:
                 {
                     "title": t["title"],
                     "uri": t["uri"],
+                    "year": t.get("year"),
                     "lab_affiliation": t["lab_affiliation"],
                     "supervisors": t["supervisors"],
                     "keywords": t["keywords"],
@@ -466,6 +595,7 @@ class RintisRecommender:
             ],
             "semantically_related_topics": semantic_topics,
             "underexplored_topics_in_area": underexplored_topics,
+            "structural_hole_pairs": structural_holes[:5],
         }
 
     def get_department_overview(self) -> list[dict[str, Any]]:

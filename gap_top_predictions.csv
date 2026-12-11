@@ -1,0 +1,31 @@
+rank,model,topic_a,topic_b,train_theses_a,train_theses_b,common_neighbors,qwen3_similarity,fastrp_similarity,materialized_in_2025_2026
+1,blend_cn_plus_hybrid_fastrp,Gated Recurrent Unit,long short-term memory,8,4,11,0.6694,0.86,True
+2,blend_cn_plus_hybrid_fastrp,Produksi,Simulasi,2,14,9,0.6836,0.6312,False
+3,blend_cn_plus_hybrid_fastrp,Production,Simulasi,3,14,9,0.623,0.608,False
+4,blend_cn_plus_hybrid_fastrp,Harga Emas Dunia,Saham,2,3,8,0.6855,0.7457,False
+5,blend_cn_plus_hybrid_fastrp,Gated Recurrent Unit,Investment,8,3,9,0.4148,0.3938,True
+6,blend_cn_plus_hybrid_fastrp,Gated Recurrent Unit,Investasi,8,4,9,0.4193,0.314,True
+7,blend_cn_plus_hybrid_fastrp,Produksi,Simulation,2,13,8,0.5781,0.6102,False
+8,blend_cn_plus_hybrid_fastrp,Produktivitas,Simulasi,3,14,8,0.611,0.5948,False
+9,blend_cn_plus_hybrid_fastrp,Production,Simulation,3,13,8,0.5994,0.5886,False
+10,blend_cn_plus_hybrid_fastrp,Dengue Hemorrhagic Fever,Prediksi,8,11,8,0.4523,0.5841,False
+11,blend_cn_plus_hybrid_fastrp,Produktivitas,Simulation,3,13,8,0.5117,0.5834,False
+12,blend_cn_plus_hybrid_fastrp,Demam Berdarah Dengue,Prediksi,8,11,8,0.5216,0.563,False
+13,blend_cn_plus_hybrid_fastrp,Dengue Hemorrhagic Fever,Prediction,8,9,8,0.4621,0.5493,False
+14,blend_cn_plus_hybrid_fastrp,Sistem Rekomendasi,Usability testing,5,11,9,0.4817,0.197,False
+15,blend_cn_plus_hybrid_fastrp,Demam Berdarah Dengue,Prediction,8,9,8,0.4988,0.5251,False
+16,blend_cn_plus_hybrid_fastrp,Harga Emas Dunia,Stock Price,2,3,7,0.6365,0.7917,False
+17,blend_cn_plus_hybrid_fastrp,Dynamic System,Modeling,7,4,7,0.624,0.7716,False
+18,blend_cn_plus_hybrid_fastrp,Harga Emas Dunia,Harga Saham,2,4,7,0.6728,0.7642,False
+19,blend_cn_plus_hybrid_fastrp,Dynamic System,Pemodelan,7,6,7,0.6003,0.7324,False
+20,blend_cn_plus_hybrid_fastrp,Harga Emas Dunia,Stock,2,2,7,0.5923,0.7308,False
+21,blend_cn_plus_hybrid_fastrp,backend,Frontend,3,3,7,0.6743,0.728,False
+22,blend_cn_plus_hybrid_fastrp,Prediction,SARIMA,9,3,7,0.6197,0.6683,False
+23,blend_cn_plus_hybrid_fastrp,Prediksi,SARIMA,11,3,7,0.5863,0.668,False
+24,blend_cn_plus_hybrid_fastrp,Investment,Macroeconomic,3,2,7,0.545,0.63,False
+25,blend_cn_plus_hybrid_fastrp,ARIMA,Facebook,9,2,7,0.4605,0.6179,False
+26,blend_cn_plus_hybrid_fastrp,Investasi,Macroeconomic,4,2,7,0.5267,0.6116,False
+27,blend_cn_plus_hybrid_fastrp,Ekonomi Makro,Stock Price,2,3,7,0.4802,0.6044,False
+28,blend_cn_plus_hybrid_fastrp,Ekonomi Makro,Harga Saham,2,4,7,0.5155,0.5822,False
+29,blend_cn_plus_hybrid_fastrp,Peramalan,Twitter,45,4,8,0.5097,0.2185,False
+30,blend_cn_plus_hybrid_fastrp,Forecasting,Twitter,38,4,8,0.4822,0.2051,False
