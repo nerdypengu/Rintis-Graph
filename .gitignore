@@ -26,3 +26,5 @@ Dataset/embeddings_cache.npz
 Thumbs.db
 .vscode/
 .idea/
+
+docs/*
