@@ -76,6 +76,20 @@ services:
       retries: 10
     restart: unless-stopped
 
+  searxng:
+    image: searxng/searxng:latest
+    container_name: rintis-searxng
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      SEARXNG_BASE_URL: http://searxng:8080/
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   backend:
     build:
       context: ./backend
@@ -90,12 +104,15 @@ services:
       REDIS_URL: redis://redis:6379/0
       GATEWAY_BASE_URL: http://host.docker.internal:8080/v1
       MCP_SERVER_URL: http://mcp:8000/mcp
+      SEARXNG_URL: http://searxng:8080
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      searxng:
         condition: service_healthy
       mcp:
         condition: service_started

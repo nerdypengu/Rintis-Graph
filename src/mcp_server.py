@@ -76,9 +76,9 @@ def explore_research_gaps(
 
 
 @mcp.tool()
-def get_department_overview() -> list[dict[str, Any]]:
-    """List all 5 Information Systems labs, their focus areas, thesis counts, and lecturers."""
-    return get_recommender().get_department_overview()
+def get_department_overview(lab_name: str | None = None) -> list[dict[str, Any]]:
+    """List Information Systems labs (or a specific lab via lab_name), their focus areas, thesis counts, and lecturers."""
+    return get_recommender().get_department_overview(lab_name=lab_name)
 
 
 if __name__ == "__main__":

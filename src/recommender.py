@@ -30,6 +30,30 @@ def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(a, b) / denom)
 
 
+def _diversify_by_lecturer(
+    items: list[dict[str, Any]],
+    limit: int = 6,
+    max_per_lecturer: int = 2,
+) -> list[dict[str, Any]]:
+    """Select top unique titles in similarity order while capping repeats from one lecturer."""
+    selected: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    seen_titles: set[str] = set()
+    for item in items:
+        title_key = str(item.get("title", "")).strip().lower()
+        if not title_key or title_key in seen_titles:
+            continue
+        lecturer = str(item.get("lecturer") or "")
+        if counts.get(lecturer, 0) >= max_per_lecturer:
+            continue
+        counts[lecturer] = counts.get(lecturer, 0) + 1
+        seen_titles.add(title_key)
+        selected.append(item)
+        if len(selected) >= limit:
+            break
+    return selected
+
+
 LAB_ALIASES = {
     "ikti": "Infrastruktur dan Keamanan Teknologi Informasi",
     "msi": "Manajemen Sistem Informasi",
@@ -400,39 +424,153 @@ class RintisRecommender:
                 dict(r)
                 for r in session.run(
                     """
-                    CALL db.index.vector.queryNodes('lab_embedding_idx', 3, $query_vec)
+                    CALL db.index.vector.queryNodes('lab_embedding_idx', 5, $query_vec)
                     YIELD node AS l, score
+                    WHERE $lab_name IS NULL OR toLower(l.name) CONTAINS toLower($lab_name)
                     RETURN l.name AS lab_name, l.focus AS lab_focus, round(score, 4) AS similarity
+                    ORDER BY similarity DESC
+                    LIMIT 3
                     """,
                     query_vec=query_vec,
+                    lab_name=lab_name,
                 )
             ]
 
-            semantic_topics_raw = [
-                dict(r)
-                for r in session.run(
-                    """
-                    CALL db.index.vector.queryNodes('topic_embedding_idx', 20, $query_vec)
-                    YIELD node AS tp, score
-                    OPTIONAL MATCH (t:Thesis)-[:HAS_TOPIC]->(tp)
-                    OPTIONAL MATCH (d:Lecturer)-[:EXPERT_IN]->(tp)
-                    WITH tp, score,
-                         collect(DISTINCT t) AS theses,
-                         collect(DISTINCT d.name) AS expert_lecturers
-                    RETURN tp.normalized_name AS normalized_name,
-                           tp.name AS topic,
-                           tp.fastrp_embedding AS fastrp,
-                           tp.text_embedding AS text_vec,
-                           size(theses) AS thesis_count,
-                           size([x IN theses WHERE x.year >= 2024]) AS recent_thesis_count,
-                           reduce(mx = 0, x IN theses | CASE WHEN coalesce(x.year, 0) > mx THEN x.year ELSE mx END) AS latest_year,
-                           expert_lecturers,
-                           round(score, 4) AS similarity
-                    ORDER BY similarity DESC
-                    """,
-                    query_vec=query_vec,
-                )
-            ]
+            if lab_name:
+                # Scope topics, lecturers, and offered demand strictly to the requested lab
+                semantic_topics_raw = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        MATCH (tp:Topic)
+                        WHERE tp.text_embedding IS NOT NULL
+                          AND NOT tp.normalized_name =~ '^topik\\s*\\d+$'
+                          AND (
+                            EXISTS {
+                                MATCH (dl:Lecturer)-[:EXPERT_IN]->(tp)
+                                WHERE toLower(coalesce(dl.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                            }
+                            OR EXISTS {
+                                MATCH (tl:Thesis)-[:HAS_TOPIC]->(tp)
+                                WHERE toLower(coalesce(tl.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                            }
+                            OR EXISTS {
+                                MATCH (dl2:Lecturer)-[:OFFERS_RESEARCH]->(ol:OfferedTitle)-[:HAS_TOPIC]->(tp)
+                                WHERE toLower(coalesce(ol.lab_affiliation, dl2.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                            }
+                          )
+                        WITH tp, vector.similarity.cosine(tp.text_embedding, $query_vec) AS score
+                        OPTIONAL MATCH (t:Thesis)-[:HAS_TOPIC]->(tp)
+                        OPTIONAL MATCH (d:Lecturer)-[:EXPERT_IN]->(tp)
+                        WHERE toLower(coalesce(d.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                        OPTIONAL MATCH (d2:Lecturer)-[:OFFERS_RESEARCH]->(o2:OfferedTitle)-[:HAS_TOPIC]->(tp)
+                        WHERE toLower(coalesce(o2.lab_affiliation, d2.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                        WITH tp, score,
+                             collect(DISTINCT t) AS theses,
+                             [x IN (collect(DISTINCT d.name) + collect(DISTINCT d2.name)) WHERE x IS NOT NULL] AS raw_experts
+                        WITH tp, score, theses,
+                             reduce(acc = [], x IN raw_experts | CASE WHEN x IN acc THEN acc ELSE acc + x END) AS expert_lecturers
+                        RETURN tp.normalized_name AS normalized_name,
+                               tp.name AS topic,
+                               tp.fastrp_embedding AS fastrp,
+                               tp.text_embedding AS text_vec,
+                               size(theses) AS thesis_count,
+                               size([x IN theses WHERE toLower(coalesce(x.lab_affiliation, '')) CONTAINS toLower($lab_name)]) AS lab_thesis_count,
+                               size([x IN theses WHERE x.year >= 2024]) AS recent_thesis_count,
+                               reduce(mx = 0, x IN theses | CASE WHEN coalesce(x.year, 0) > mx THEN x.year ELSE mx END) AS latest_year,
+                               expert_lecturers,
+                               round(score, 4) AS similarity
+                        ORDER BY similarity DESC
+                        LIMIT 40
+                        """,
+                        query_vec=query_vec,
+                        lab_name=lab_name,
+                    )
+                ]
+                # Ensure lab lecturer-backed under-explored topics are surfaced even on generic lab queries
+                seen_norms = {tp["normalized_name"] for tp in semantic_topics_raw}
+                lab_expert_topics = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        MATCH (tp:Topic)
+                        WHERE tp.text_embedding IS NOT NULL
+                          AND NOT tp.normalized_name =~ '^topik\\s*\\d+$'
+                          AND (
+                            EXISTS {
+                                MATCH (dl:Lecturer)-[:EXPERT_IN]->(tp)
+                                WHERE toLower(coalesce(dl.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                            }
+                            OR EXISTS {
+                                MATCH (dl2:Lecturer)-[:OFFERS_RESEARCH]->(ol:OfferedTitle)-[:HAS_TOPIC]->(tp)
+                                WHERE toLower(coalesce(ol.lab_affiliation, dl2.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                            }
+                          )
+                        WITH tp, vector.similarity.cosine(tp.text_embedding, $query_vec) AS score
+                        OPTIONAL MATCH (t:Thesis)-[:HAS_TOPIC]->(tp)
+                        OPTIONAL MATCH (d:Lecturer)-[:EXPERT_IN]->(tp)
+                        WHERE toLower(coalesce(d.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                        OPTIONAL MATCH (d2:Lecturer)-[:OFFERS_RESEARCH]->(o2:OfferedTitle)-[:HAS_TOPIC]->(tp)
+                        WHERE toLower(coalesce(o2.lab_affiliation, d2.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                        WITH tp, score,
+                             collect(DISTINCT t) AS theses,
+                             [x IN (collect(DISTINCT d.name) + collect(DISTINCT d2.name)) WHERE x IS NOT NULL] AS raw_experts
+                        WITH tp, score, theses,
+                             reduce(acc = [], x IN raw_experts | CASE WHEN x IN acc THEN acc ELSE acc + x END) AS expert_lecturers
+                        WHERE size(theses) <= 2 AND size(expert_lecturers) > 0
+                        RETURN tp.normalized_name AS normalized_name,
+                               tp.name AS topic,
+                               tp.fastrp_embedding AS fastrp,
+                               tp.text_embedding AS text_vec,
+                               size(theses) AS thesis_count,
+                               size([x IN theses WHERE toLower(coalesce(x.lab_affiliation, '')) CONTAINS toLower($lab_name)]) AS lab_thesis_count,
+                               size([x IN theses WHERE x.year >= 2024]) AS recent_thesis_count,
+                               reduce(mx = 0, x IN theses | CASE WHEN coalesce(x.year, 0) > mx THEN x.year ELSE mx END) AS latest_year,
+                               expert_lecturers,
+                               round(score, 4) AS similarity
+                        ORDER BY similarity DESC
+                        LIMIT 15
+                        """,
+                        query_vec=query_vec,
+                        lab_name=lab_name,
+                    )
+                ]
+                for extra in lab_expert_topics:
+                    if extra["normalized_name"] not in seen_norms:
+                        semantic_topics_raw.append(extra)
+                        seen_norms.add(extra["normalized_name"])
+            else:
+                semantic_topics_raw = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        CALL db.index.vector.queryNodes('topic_embedding_idx', 25, $query_vec)
+                        YIELD node AS tp, score
+                        WHERE NOT tp.normalized_name =~ '^topik\\s*\\d+$'
+                        OPTIONAL MATCH (t:Thesis)-[:HAS_TOPIC]->(tp)
+                        OPTIONAL MATCH (d:Lecturer)-[:EXPERT_IN]->(tp)
+                        OPTIONAL MATCH (d2:Lecturer)-[:OFFERS_RESEARCH]->(:OfferedTitle)-[:HAS_TOPIC]->(tp)
+                        WITH tp, score,
+                             collect(DISTINCT t) AS theses,
+                             [x IN (collect(DISTINCT d.name) + collect(DISTINCT d2.name)) WHERE x IS NOT NULL] AS raw_experts
+                        WITH tp, score, theses,
+                             reduce(acc = [], x IN raw_experts | CASE WHEN x IN acc THEN acc ELSE acc + x END) AS expert_lecturers
+                        RETURN tp.normalized_name AS normalized_name,
+                               tp.name AS topic,
+                               tp.fastrp_embedding AS fastrp,
+                               tp.text_embedding AS text_vec,
+                               size(theses) AS thesis_count,
+                               size(theses) AS lab_thesis_count,
+                               size([x IN theses WHERE x.year >= 2024]) AS recent_thesis_count,
+                               reduce(mx = 0, x IN theses | CASE WHEN coalesce(x.year, 0) > mx THEN x.year ELSE mx END) AS latest_year,
+                               expert_lecturers,
+                               round(score, 4) AS similarity
+                        ORDER BY similarity DESC
+                        LIMIT 20
+                        """,
+                        query_vec=query_vec,
+                    )
+                ]
 
             # Structural holes: active topic pairs in this semantic area with 0 shared theses (excluding synonyms)
             active_norms = [
@@ -478,39 +616,73 @@ class RintisRecommender:
                 ):
                     cn_counts[(row["a"], row["b"])] = int(row["cn"])
 
-            matching_offered_titles = [
-                dict(r)
-                for r in session.run(
-                    """
-                    CALL db.index.vector.queryNodes('offered_title_embedding_idx', 6, $query_vec)
-                    YIELD node AS o, score
-                    MATCH (d:Lecturer)-[:OFFERS_RESEARCH]->(o)
-                    WHERE $lab_name IS NULL OR toLower(coalesce(o.lab_affiliation, '')) CONTAINS toLower($lab_name)
-                    RETURN o.title AS title,
-                           o.topic AS topic,
-                           o.note AS note,
-                           o.lab_affiliation AS lab_affiliation,
-                           d.name AS lecturer,
-                           o.ta_pkm AS ta_pkm,
-                           o.tesis AS tesis,
-                           round(score, 4) AS similarity
-                    ORDER BY similarity DESC
-                    """,
-                    query_vec=query_vec,
-                    lab_name=lab_name,
-                )
-            ]
+            if lab_name:
+                raw_offered_titles = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        MATCH (d:Lecturer)-[:OFFERS_RESEARCH]->(o:OfferedTitle)
+                        WHERE o.text_embedding IS NOT NULL
+                          AND size(trim(coalesce(o.title, ''))) >= 5
+                          AND NOT trim(o.title) =~ '^(?:\\d+\\.?|Judul\\s*\\d+|Dll\\.?|\\(.*\\))$'
+                          AND toLower(coalesce(o.lab_affiliation, d.lab_affiliation, '')) CONTAINS toLower($lab_name)
+                        WITH o, d, vector.similarity.cosine(o.text_embedding, $query_vec) AS score
+                        RETURN o.title AS title,
+                               o.topic AS topic,
+                               o.note AS note,
+                               coalesce(o.lab_affiliation, d.lab_affiliation) AS lab_affiliation,
+                               d.name AS lecturer,
+                               o.ta_pkm AS ta_pkm,
+                               o.tesis AS tesis,
+                               round(score, 4) AS similarity
+                        ORDER BY similarity DESC
+                        LIMIT 60
+                        """,
+                        query_vec=query_vec,
+                        lab_name=lab_name,
+                    )
+                ]
+            else:
+                raw_offered_titles = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        CALL db.index.vector.queryNodes('offered_title_embedding_idx', 18, $query_vec)
+                        YIELD node AS o, score
+                        MATCH (d:Lecturer)-[:OFFERS_RESEARCH]->(o)
+                        WHERE size(trim(coalesce(o.title, ''))) >= 5
+                          AND NOT trim(o.title) =~ '^(?:\\d+\\.?|Judul\\s*\\d+|Dll\\.?|\\(.*\\))$'
+                        RETURN o.title AS title,
+                               o.topic AS topic,
+                               o.note AS note,
+                               coalesce(o.lab_affiliation, d.lab_affiliation) AS lab_affiliation,
+                               d.name AS lecturer,
+                               o.ta_pkm AS ta_pkm,
+                               o.tesis AS tesis,
+                               round(score, 4) AS similarity
+                        ORDER BY similarity DESC
+                        LIMIT 18
+                        """,
+                        query_vec=query_vec,
+                    )
+                ]
+            matching_offered_titles = _diversify_by_lecturer(
+                raw_offered_titles,
+                limit=6,
+                max_per_lecturer=2,
+            )
 
         semantic_topics = [
             {
                 "topic": tp["topic"],
                 "thesis_count": tp["thesis_count"],
+                "lab_thesis_count": tp["lab_thesis_count"],
                 "recent_thesis_count": tp["recent_thesis_count"],
                 "latest_year": tp["latest_year"] or None,
                 "expert_lecturers": tp["expert_lecturers"],
                 "similarity": tp["similarity"],
             }
-            for tp in semantic_topics_raw[:15]
+            for tp in semantic_topics_raw
         ]
 
         # Prioritize under-explored topics backed by lecturers or recent work over 1-off legacy noise
@@ -593,17 +765,19 @@ class RintisRecommender:
                 }
                 for t in related_theses
             ],
-            "semantically_related_topics": semantic_topics,
+            "semantically_related_topics": semantic_topics[:15],
             "underexplored_topics_in_area": underexplored_topics,
             "structural_hole_pairs": structural_holes[:5],
         }
 
-    def get_department_overview(self) -> list[dict[str, Any]]:
-        """Return all 5 labs, their research focus, thesis counts, and active lecturers."""
+    def get_department_overview(self, lab_name: str | None = None) -> list[dict[str, Any]]:
+        """Return department labs (or a single filtered lab), their research focus, thesis counts, and active lecturers."""
+        resolved_lab = resolve_lab_filter(lab_name)
         with self.driver.session() as session:
             rows = session.run(
                 """
                 MATCH (l:Lab)
+                WHERE $lab_name IS NULL OR toLower(l.name) CONTAINS toLower($lab_name)
                 OPTIONAL MATCH (d:Lecturer)-[:AFFILIATED_WITH]->(l)
                 OPTIONAL MATCH (d)-[:EXPERT_IN]->(tp:Topic)
                 WITH l, d, collect(DISTINCT tp.name) AS topics
@@ -621,6 +795,7 @@ class RintisRecommender:
                        count(DISTINCT t) AS thesis_count,
                        lecturers
                 ORDER BY l.name
-                """
+                """,
+                lab_name=resolved_lab,
             )
             return [dict(r) for r in rows]

@@ -20,6 +20,8 @@ GATEWAY_BASE_URL = os.getenv("GATEWAY_BASE_URL", "http://host.docker.internal:80
 GATEWAY_API_KEY = os.getenv("GATEWAY_API_KEY", "")
 GATEWAY_MODEL = os.getenv("GATEWAY_MODEL", "qwen3.5:9b")
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://mcp:8000/mcp")
+SEARXNG_URL = os.getenv("SEARXNG_URL", "http://searxng:8080").rstrip("/")
+SEARXNG_CACHE_TTL_SECONDS = int(os.getenv("SEARXNG_CACHE_TTL_SECONDS", "21600"))
 AGENT_TEMPERATURE = float(os.getenv("AGENT_TEMPERATURE", "0.2"))
 AGENT_RECURSION_LIMIT = int(os.getenv("AGENT_RECURSION_LIMIT", "10"))
 

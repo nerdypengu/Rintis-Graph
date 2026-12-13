@@ -1,0 +1,47 @@
+use_default_settings: true
+
+general:
+  instance_name: "Rintis-Graph Internal Search"
+
+server:
+  secret_key: "rintis-internal-searxng-secret-key"
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "all"
+  formats:
+    - html
+    - json
+
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 8.0
+
+engines:
+  - name: brave
+    disabled: true
+  - name: duckduckgo
+    disabled: true
+  - name: startpage
+    disabled: true
+  - name: karmasearch
+    disabled: true
+  - name: karmasearch videos
+    disabled: true
+  - name: karmasearch news
+    disabled: true
+  - name: startpage news
+    disabled: true
+  - name: brave.news
+    disabled: true
+  - name: google scholar
+    disabled: true
+  - name: yahoo
+    disabled: true
+  - name: yahoo news
+    disabled: true
+  - name: reuters
+    disabled: true
