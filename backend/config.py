@@ -31,6 +31,8 @@ JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "1440"))
 
 HISTORY_WINDOW = int(os.getenv("HISTORY_WINDOW", "16"))
 REDIS_HISTORY_TTL_SECONDS = int(os.getenv("REDIS_HISTORY_TTL_SECONDS", "86400"))
+CHAT_RATE_LIMIT_REQUESTS = int(os.getenv("CHAT_RATE_LIMIT_REQUESTS", "30"))
+CHAT_RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("CHAT_RATE_LIMIT_WINDOW_SECONDS", "600"))
 
 _raw_origins = os.getenv("CORS_ORIGINS", "*")
 CORS_ORIGINS = [o.strip() for o in _raw_origins.split(",") if o.strip()] or ["*"]

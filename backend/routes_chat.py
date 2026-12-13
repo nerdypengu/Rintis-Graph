@@ -20,6 +20,7 @@ from models import ChatMessage, ChatSession, User
 from orchestrator import orchestrator
 from redis_store import (
     append_cached_turns,
+    check_and_increment_chat_rate_limit,
     clear_cached_history,
     get_cached_history,
     set_cached_history,
@@ -39,10 +40,14 @@ class UpdateSessionRequest(BaseModel):
 
 
 class SendMessageRequest(BaseModel):
-    message: str = Field(..., min_length=1)
+    message: str = Field(
+        ...,
+        min_length=1,
+        examples=["Saya tertarik dengan lab IKTI, siapa dosen yang cocok untuk topik keamanan IoT?"],
+    )
     lab_filter: str | None = Field(
         default=None,
-        description="Optional override; falls back to the session's lab_filter.",
+        description="Optional manual override; leave null to auto-detect lab from the user's prompt.",
     )
     include_thinking: bool | None = Field(
         default=None,
@@ -234,6 +239,16 @@ async def delete_session(
     await clear_cached_history(session_id)
 
 
+async def _enforce_chat_rate_limit(user: User) -> None:
+    allowed, retry_after = await check_and_increment_chat_rate_limit(str(user.id))
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Rate limit exceeded. Please wait {retry_after} seconds before sending another message.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
 @router.post("/{session_id}/messages", response_model=ChatTurnResponse)
 async def send_message(
     session_id: str,
@@ -243,6 +258,7 @@ async def send_message(
 ) -> ChatTurnResponse:
     """Send a continuous chat message: loads Redis/Postgres history, calls agent, persists both turns."""
     session = await _get_owned_session(session_id, user, db)
+    await _enforce_chat_rate_limit(user)
     history = await _load_recent_history(session_id, db)
     effective_lab = body.lab_filter if body.lab_filter is not None else session.lab_filter
 
@@ -315,6 +331,7 @@ async def send_message_stream(
 ) -> StreamingResponse:
     """Stream continuous chat events (SSE) and persist turns on completion."""
     session = await _get_owned_session(session_id, user, db)
+    await _enforce_chat_rate_limit(user)
     history = await _load_recent_history(session_id, db)
     effective_lab = body.lab_filter if body.lab_filter is not None else session.lab_filter
 

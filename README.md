@@ -4,7 +4,8 @@ An MCP (Model Context Protocol) server backed by a **Neo4j Knowledge Graph**, **
 
 ## Project Structure
 - `src/` — MCP & REST runtime (`config.py`, `recommender.py`, `mcp_server.py`, `api_server.py`, `test_mcp_client.py`)
-- `backend/` — Unified FastAPI backend (JWT auth, PostgreSQL persistence, Redis context cache, in-process LangGraph orchestrator)
+- `backend/` — Unified FastAPI backend (JWT auth, PostgreSQL persistence, Redis context & search cache, in-process LangGraph orchestrator, SearXNG search tool)
+- `searxng/` — Internal SearXNG engine configuration (`settings.yml`) used by `search_current_trends`
 - `scripts/` — Reproducible dataset & Neo4j/FastRP build/evaluation pipeline (`resolve_entities.py` → `build_graph.py` → `train_fastrp.py` → `evaluate_fastrp.py` → `evaluate_gaps.py`)
 - `Dataset/` — Raw and resolved datasets + cached embeddings
 - `docs/` — Design notes (e.g. [`research_gap_detection.md`](docs/research_gap_detection.md))
@@ -28,9 +29,10 @@ flowchart LR
     end
 
     BE <--> PG[("PostgreSQL: users, sessions, messages")]
-    BE <--> RD[("Redis: history cache, revoked tokens")]
+    BE <--> RD[("Redis: history cache, revoked tokens, search cache")]
     ORCH -- "OpenAI-compatible API" --> GW["Ollama Gateway: qwen3.5 chat LLM"]
-    ORCH -- "MCP over streamable HTTP" --> MCP["MCP Server (:8000)"]
+    ORCH -- "MCP over streamable HTTP + lab_filter_interceptor" --> MCP["MCP Server (:8000)"]
+    ORCH -- "search_current_trends" --> SRX["SearXNG (:8080): web, news & literature"]
     MCP --> REC["RintisRecommender"]
     REC --> N4J[("Neo4j + GDS: Knowledge Graph + FastRP")]
     REC -- "embed query" --> OLL["Ollama: qwen3-embedding:4b"]
@@ -39,11 +41,12 @@ flowchart LR
 | Layer | Component | Role |
 |---|---|---|
 | Presentation | **Frontend** (separate repo/app) | Login, chat UI, lab filter, renders streamed tokens and tool usage. Never talks to Neo4j or the LLM directly. |
-| Application | **Backend** (`backend/`, FastAPI, port `8002`) | Auth, chat sessions, history, and runs the LangGraph orchestrator. Exposed publicly via `cloudflared-backend`. |
+| Application | **Backend** (`backend/`, FastAPI, port `8002`) | Auth, chat sessions, history, and runs the LangGraph orchestrator + `search_current_trends`. Exposed publicly via `cloudflared-backend`. |
 | State | **PostgreSQL** | Permanent storage of users, chat sessions, and messages (including `tools_used`). |
-| State | **Redis** | Hot sliding window of recent turns per session (`HISTORY_WINDOW`) and JWT revocation list for logout. |
+| State | **Redis** | Hot sliding window of recent turns per session (`HISTORY_WINDOW`), JWT revocation list, and cached SearXNG results (`SEARXNG_CACHE_TTL_SECONDS`). |
 | Reasoning | **Ollama Gateway** (chat LLM) | Decides when to call tools and writes the final answer. |
-| Tools | **MCP Server** (`src/mcp_server.py`, port `8000`) | Exposes 4 tools: `recommend_lecturers`, `find_related_theses`, `explore_research_gaps`, `get_department_overview`. |
+| External Search | **SearXNG** (`searxng/`, port `8080` internal) | Internal meta-search (`bing news`, `duckduckgo news`, `openalex`, `semantic scholar`, `arxiv`, `pubmed`, `crossref`) backing `search_current_trends`. |
+| Tools | **MCP Server** (`src/mcp_server.py`, port `8000`) | Exposes 4 KG tools: `recommend_lecturers`, `find_related_theses`, `explore_research_gaps`, `get_department_overview`. |
 | Data | **Neo4j + GDS** | Knowledge graph, vector indexes, FastRP embeddings. |
 | Embeddings | **Ollama** (`qwen3-embedding:4b`) | Embeds user queries for vector search. |
 
@@ -74,14 +77,19 @@ All `/chats` routes require `Authorization: Bearer <JWT>`.
 
 The orchestrator is a **middleman loop**, not a decision-maker: it connects the chat LLM to the MCP tools and runs whatever tool the LLM asks for. It does not write Cypher and has no separate intent classifier.
 
-1. **Startup:** connects to the MCP server (`MultiServerMCPClient`) and loads the 4 tool definitions (name, docstring, parameters).
-2. **Build the agent:** a LangGraph ReAct agent (`create_react_agent`) is created with the chat LLM, the tools, and `SYSTEM_PROMPT` (`backend/prompts.py`: tool-selection rules, tone, no-fabrication rules).
-3. **Thinking mode:** `should_enable_thinking()` is the only rule-based check. Long messages (>= 220 chars or >= 35 words) or keywords like `gap`, `ide`, `abstrak`, `novel` turn on deeper reasoning. It does not choose tools.
-4. **Assemble messages:** history from Redis/Postgres + the new message (prefixed with `[Preferred Lab Filter: ...]` if a lab is selected).
-5. **LLM turn:** the LLM reads the system prompt, tool descriptions, and conversation, then either answers directly or emits a **tool call** with JSON arguments, e.g. `recommend_lecturers(query_text="...", lab_filter="IKTI")`. Tool choice and arguments are produced by the LLM itself.
-6. **Tool execution:** LangGraph pauses, calls the MCP tool, which embeds the query and runs fixed, pre-written Neo4j queries in `recommender.py`. The JSON result is returned to the LLM.
-7. **Loop:** the LLM may call more tools (e.g. `explore_research_gaps`, then `recommend_lecturers`). Bounded by `AGENT_RECURSION_LIMIT`.
-8. **Final answer:** with no more tool calls, the LLM writes the grounded reply; `<think>` blocks are stripped and the reply is streamed to the user.
+1. **Startup:** connects to the MCP server (`MultiServerMCPClient` with `lab_filter_interceptor`) to load the 4 Neo4j MCP tools, and appends the local `search_current_trends` tool (`backend/search_tool.py`).
+2. **Build the agent:** a LangGraph ReAct agent (`create_react_agent`) is created with the chat LLM, the 5 tools, and `SYSTEM_PROMPT` (`backend/prompts.py`: tool-selection rules, strict language matching, KG-vs-external separation, no-fabrication rules).
+3. **Pre-turn context & heuristics:** before calling the LLM, three lightweight Python helpers run:
+   - `resolve_auto_lab_filter()`: detects an unambiguous lab mention (`IKTI`, `MSI`, `RDIB`, `ADDI`, `SE`, or full name) from the current message or recent user history, and clears it on phrases like `"semua lab"`, `"all labs"`, or multi-lab comparisons.
+   - `detect_response_language()`: scores Indonesian vs. English cues (with history fallback) to lock the reply language even when thesis titles in tool outputs are in another language.
+   - `should_enable_thinking()`: enables deeper reasoning for long queries (`>= 220` chars or `>= 35` words) or keywords like `gap`, `ide`, `abstrak`, `novel`, `trend`, `tren`, `terkini`, `isu`, `masalah`, `real-world`. It does not choose tools.
+4. **Assemble messages:** history from Redis/Postgres + the new message (prefixed with `[Preferred Lab Filter: ...]` and `[Response Language: ...]` when detected).
+5. **LLM turn:** the LLM reads the system prompt, tool descriptions, and conversation, then either answers directly or emits a **tool call** with JSON arguments (e.g. `recommend_lecturers(...)` or `search_current_trends(...)`). Tool choice and arguments are produced by the LLM itself.
+6. **Tool execution:** LangGraph pauses and runs the requested tool:
+   - **MCP tools:** `lab_filter_interceptor` reads the active lab from a `ContextVar` and automatically injects `lab_filter` / `lab_name` if the LLM omitted it, then `recommender.py` embeds the query and runs fixed Neo4j Cypher queries.
+   - **`search_current_trends`:** checks Redis (`search:searxng:<sha256>`), queries internal `rintis-searxng` on cache miss, prioritizes `2024–2026` items, and caches the payload.
+7. **Loop:** the LLM may chain tools (e.g. `explore_research_gaps` / `get_department_overview`, then `search_current_trends` or `recommend_lecturers`). Bounded by `AGENT_RECURSION_LIMIT`.
+8. **Final answer:** with no more tool calls, the LLM writes the grounded reply; `<think>` blocks are stripped and `reply`, `tools_used`, `detected_lab`, and `thinking_used` are returned/streamed to the user.
 
 ```mermaid
 sequenceDiagram
@@ -91,15 +99,21 @@ sequenceDiagram
     participant AG as LangGraph agent
     participant LLM as Chat LLM
     participant MCP as MCP server + Neo4j
+    participant SRX as SearXNG
 
     FE->>BE: POST /chats/{id}/messages/stream (JWT)
     BE->>R: load recent history
-    BE->>AG: history + message + lab filter
+    BE->>AG: history + message + auto lab filter + reply language
     loop until no more tool calls
-        AG->>LLM: system prompt + tools + messages
+        AG->>LLM: system prompt + 5 tools + messages
         LLM-->>AG: tool call (name + JSON args) or final text
-        AG->>MCP: run tool
-        MCP-->>AG: JSON result
+        alt KG tool
+            AG->>MCP: run tool (lab_filter_interceptor)
+            MCP-->>AG: Neo4j JSON result
+        else External trend search
+            AG->>SRX: search_current_trends (Redis cached)
+            SRX-->>AG: web / news / literature JSON
+        end
         AG-->>BE: tool_start / tool_end events
     end
     AG-->>BE: final reply tokens
@@ -173,11 +187,11 @@ Gathers related past theses, matching lab focuses, actively offered lecturer tit
 
 - **Parameters:**
   - `topic_or_abstract` (`string`, required): Area of interest or draft abstract.
-  - `lab_name` (`string | null`, default `null`): Scope related theses and offered titles to a specific lab (`IKTI`, `MSI`, `RDIB`, `ADDI`, `SE`, or full/partial name).
+  - `lab_name` (`string | null`, default `null`): Scopes `existing_related_theses`, `semantically_related_topics`, `underexplored_topics_in_area`, `structural_hole_pairs`, and `matching_offered_titles` to a specific lab (`IKTI`, `MSI`, `RDIB`, `ADDI`, `SE`, or full/partial name).
   - `top_k_theses` (`int`, default `8`): Number of existing related theses to include.
 - **Returns:**
   - `matching_labs`: Top-3 matching labs and their `lab_focus`.
-  - `matching_offered_titles`: Relevant active research proposals from lecturers (`title`, `topic`, `note`, `lecturer`, `ta_pkm`, `tesis`, `similarity`).
+  - `matching_offered_titles`: Relevant active research proposals from lecturers (`title`, `topic`, `note`, `lecturer`, `ta_pkm`, `tesis`, `similarity`), diversified (`max 2` per lecturer) with placeholder titles filtered out.
   - `existing_related_theses`: Related past theses with `year` and `abstract_snippet`.
   - `semantically_related_topics` & `underexplored_topics_in_area`: Topics with `<= 2` existing theses (prioritizing lecturer-backed and recent topics).
   - `structural_hole_pairs`: Zero-co-occurrence topic pairs scored by FastRP bridge proximity, common neighbors, and query similarity (filtering synonyms `>= 0.70`).
@@ -185,15 +199,28 @@ Gathers related past theses, matching lab focuses, actively offered lecturer tit
 ---
 
 ### `get_department_overview`
-Lists all 5 Information Systems labs, their focus areas, thesis counts, and active lecturers with their `research_topics`.
+Lists Information Systems labs (or a single lab when `lab_name` is passed), their focus areas, thesis counts, and active lecturers with their `research_topics`.
 
-- **Parameters:** None
+- **Parameters:**
+  - `lab_name` (`string | null`, default `null`): Optional lab filter (`IKTI`, `MSI`, `RDIB`, `ADDI`, `SE`, or full/partial name).
 - **Lab Abbreviations Supported Across Tools:**
   - `IKTI` — `Infrastruktur dan Keamanan Teknologi Informasi`
   - `MSI` — `Manajemen Sistem Informasi`
   - `RDIB` — `Rekayasa Data dan Inteligensi Bisnis`
   - `ADDI` — `Akuisisi Data dan Diseminasi Informasi`
   - `SE` — `Sistem Enterprise`
+
+---
+
+### Backend Agent Search Tool: `search_current_trends` (`backend/search_tool.py`)
+Registered directly on the backend LangGraph orchestrator (not exposed on the MCP server) and backed by the internal `searxng` service + Redis cache:
+
+- **When used:** Only when the user asks about current real-world problems, industry challenges, or recent `2025–2026` research trends—always kept separate from ITS Knowledge Graph citations and returned with clickable `[title](url)` links.
+- **Parameters:**
+  - `query` (`string`, required): Search query.
+  - `focus` (`"general" | "news" | "science"`, default `"general"`): Selects SearXNG engine presets (`bing news`, `duckduckgo news`, `openalex`, `semantic scholar`, `arxiv`, `pubmed`, `crossref`).
+  - `time_range` (`"month" | "year"`, default `"year"`): Applied on `"news"` queries (falls back without `time_range` if empty).
+  - `max_results` (`int`, default `5`, clamped `1..8`): Caps returned results after prioritizing `2024–2026` dated items.
 
 ---
 
@@ -299,7 +326,7 @@ npx @modelcontextprotocol/inspector <path-to-repo>/Rintis-Graph/venv/Scripts/pyt
 
 ### Commands
 ```powershell
-# Start / rebuild all services (neo4j, mcp, cloudflared, postgres, redis, backend, cloudflared-backend)
+# Start / rebuild all services (neo4j, mcp, cloudflared, searxng, postgres, redis, backend, cloudflared-backend)
 docker compose up -d --build
 
 # Check current public Cloudflare Tunnel URL for MCP
